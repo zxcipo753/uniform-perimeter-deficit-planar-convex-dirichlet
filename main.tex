@@ -1,0 +1,1652 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={A Uniform Perimeter Deficit for the Dirichlet Counting Function on Planar Convex Domains},
+  pdfauthor={Peiwei Wu and Qian Peng}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Hil}{\mathcal H}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\inc}{\mathrm i}
+\newcommand{\out}{\mathrm o}
+
+\title{A Uniform Perimeter Deficit for the Dirichlet Counting Function on Planar Convex Domains}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 17, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every bounded open convex set in the plane, the difference between
+the Weyl area term and the number of Dirichlet eigenvalues not exceeding
+\(\lambda\) is at least \(c|\partial\Omega|\sqrt\lambda\) as soon as the
+count is nonzero. We give an explicit absolute constant \(c>0\).
+Writing \(R=|\partial\Omega|\sqrt\lambda\), we also bound the difference
+from below by \(R/(16\pi)-O(R^{23/24})\) in the same range, uniformly
+even for degenerating shapes. The coefficient is one quarter of the
+Dirichlet boundary coefficient in Weyl's law. We use the unitary
+boundary transport of Tang and Wang. Pairs of Herglotz waves reflected
+across supporting lines detect the displacement of this transport on a
+family of vectors indexed by the boundary. A comparison with straight
+lines controls the norm of the associated synthesis operator. For thin
+domains we instead count transverse modes by variational bracketing.
+\end{abstract}
+
+\section{The perimeter deficit}\label{sec:introduction}
+
+Let \(\Omega\subset\R^2\) be a nonempty bounded open convex set, and put
+\[
+ A=|\Omega|,\qquad P=|\partial\Omega|,\qquad D=\diam(\Omega).
+\]
+Here \(P\) is boundary length. Let \(\lambda_k(\Omega)\), in nondecreasing
+order and repeated according to multiplicity, be the eigenvalues of the
+Dirichlet Laplacian, defined by the form \(\int_\Omega |\nabla u|^2\dd x\)
+on \(H^1_0(\Omega)\). We count the endpoint:
+\[
+ N_D(\Omega,\lambda)=\#\{k\ge1:\lambda_k(\Omega)\le\lambda\},
+ \qquad s_+=\max\{s,0\}.
+\]
+The question is how much of the Weyl area term remains after subtracting
+this count when both the domain and the energy can vary.
+
+\begin{theorem}[All-scale uniform perimeter deficit]\label{thm:all}
+There is an explicit universal constant \(c>0\) such that, for every
+nonempty bounded open convex set \(\Omega\subset\R^2\) and every
+\(\lambda>0\),
+\begin{equation*}\tag{1}\label{eq:deficit}
+ N_D(\Omega,\lambda)\le
+ \left(\frac{|\Omega|\lambda}{4\pi}-c\,|\partial\Omega|\sqrt\lambda\right)_+ .
+\end{equation*}
+In particular, for every \(k\ge1\),
+\begin{equation*}\tag{2}\label{eq:eigenvalues}
+ |\Omega|\lambda_k(\Omega)\ge 4\pi k+
+ 4\pi c\,|\partial\Omega|\sqrt{\lambda_k(\Omega)} .
+\end{equation*}
+One may take \(c=1/20000\) when \(D\sqrt\lambda\ge10^{20}\), with
+\(\lambda=\lambda_k(\Omega)\) in \eqref{eq:eigenvalues}. A single constant
+valid at all scales is given in \eqref{eq:constant} of
+Section~\ref{sec:bounded}.
+\end{theorem}
+
+Neither regularity nor bounds on curvature or aspect ratio are assumed.
+Equivalently, the guaranteed deficit in \eqref{eq:deficit} is the smaller
+of \(A\lambda/(4\pi)\) and \(cP\sqrt\lambda\). Whenever at least one
+eigenvalue is counted, the full subtraction \(cP\sqrt\lambda\) applies.
+
+\begin{theorem}[Quarter-Weyl boundary coefficient with shape-independent power saving]\label{thm:quarter}
+There is an absolute constant \(C>0\) such that, for every \(\Omega\)
+and \(\lambda\) as in Theorem~\ref{thm:all}, with
+\(R=|\partial\Omega|\sqrt\lambda\),
+\begin{equation*}\tag{1a}\label{eq:quarter}
+ N_D(\Omega,\lambda)\le
+ \left(\frac{|\Omega|\lambda}{4\pi}
+       -\frac{|\partial\Omega|\sqrt\lambda}{16\pi}+C R^{23/24}\right)_+ .
+\end{equation*}
+\end{theorem}
+
+Thus, along every sequence with \(R\to\infty\) and positive counts,
+\[
+ \liminf\frac{A\lambda/(4\pi)-N_D(\Omega,\lambda)}{R}
+ \ge \frac{1}{16\pi} .
+\]
+This is a one-sided estimate, not a uniform two-term asymptotic.
+Every fixed coefficient strictly between \(0\) and \(1/(16\pi)\) works
+without an error term in \eqref{eq:eigenvalues} for all sufficiently
+large indices, uniformly in the shape. Indeed, \(A\le D^2\le P^2/4\)
+and \eqref{eq:eigenvalues} give \(P\sqrt{\lambda_k}\ge4\sqrt{\pi k}\).
+Already \(D^2\lambda_k\ge4\pi k\) guarantees the explicit coefficient
+\(1/20000\) for \(k\ge10^{39}\).
+
+\subsection{The endpoint and the size of the coefficient}
+
+No fixed additive constant \(C_0\) makes the untruncated estimate
+\(N_D\le A\lambda/(4\pi)-cP\sqrt\lambda+C_0\) true for all parameters
+when \(c>0\). At \(\lambda=1\) take a rectangle of sides \(L,w\) with
+\(0<w<\min\{\pi,8\pi c\}\) fixed. The first transverse energy is
+\(\pi^2/w^2>1\), whereas
+\[
+ \frac{Lw}{4\pi}-2c(L+w)+C_0
+ =L\left(\frac{w}{4\pi}-2c\right)-2cw+C_0\longrightarrow-\infty .
+\]
+This explains the positive part even at large \(R\).
+
+The full Weyl coefficient \(1/(4\pi)\) fails in \eqref{eq:deficit}
+even on a square. For side \(\pi\sqrt2\) the energies are
+\((j^2+n^2)/2\), \(j,n\ge1\), so the closed count at \(1\) is one,
+while \((A/(4\pi)-P/(4\pi))_+=(\pi/2-\sqrt2)_+<1\).
+
+Nor can the full coefficient be recovered uniformly by allowing an
+\(o(R)\) error and requiring the count to tend to infinity. On the
+rectangle of sides \(L,4\) at energy one, only the first transverse row
+can contribute, since \(\pi<4<2\pi\). Separation of variables gives
+\[
+ N_D(\Omega,1)=\left\lfloor\frac L\pi\sqrt{1-\frac{\pi^2}{16}}\right\rfloor,
+ \qquad
+ \lim_{L\to\infty}\frac{A/(4\pi)-N_D(\Omega,1)}{P}
+ =\frac{1-\sqrt{1-\pi^2/16}}{2\pi}<\frac1{4\pi} .
+\]
+The last inequality uses \(1-\pi^2/16>1/4\). This family tests both the
+large-index and the large-diameter regimes. Dilation by \((4L)^{-1/2}\)
+and replacement of the energy by \(4L\) give the same example at unit
+area. It does not contradict an asymptotic for a fixed domain.
+
+\subsection{Precedents and method}
+
+P\'olya posed the eigenvalue problem in 1954 \cite{Polya54} and proved
+the Dirichlet inequality for tiling domains in 1961 \cite{Polya61}.
+Filonov, Levitin, Polterovich and Sher \cite{FLPS} established the
+Dirichlet inequality for the disk, for arbitrary planar sectors and
+for Euclidean balls in every dimension. The inequalities of Berezin
+\cite{Berezin} and Li and Yau \cite{LiYau} give sharp semiclassical bounds
+for first Riesz means and sums of eigenvalues. For two-term estimates
+for positive-order Riesz means and the role of convexity in semiclassical
+inequalities, see Frank and Larson \cite{FLasymptotics,FLconvex}.
+Here the object is the unsmoothed counting function itself.
+
+Quanyu Tang and Zuoqin Wang \cite[Theorem~1.2]{TW} obtained the strict
+Dirichlet P\'olya inequality on every bounded simply connected planar domain.
+In particular, the qualitative inequality \(A\lambda_k>4\pi k\) for all
+\(k\) in our setting already follows from their result. For a fixed
+smooth simply connected domain, they also deduce a subtraction of
+\(C(\Omega)\sqrt\lambda\) at all scales, with a positive part, by combining
+strictness with estimates of Safarov and Filonov \cite{SF}; see
+\cite[Remark~1.4]{TW}. Theorem~\ref{thm:all} permits the choice
+\(C(\Omega)=cP\) with the same \(c>0\) for every convex domain, including
+nonsmooth ones.
+
+The unitary boundary transport, the area identity for its phase velocity and the
+partial-trace argument used here are due to Tang and Wang. Matthias Baur
+\cite[Theorem~1.1]{Baur} gave an exact formula on rectifiable Jordan domains:
+\(2\pi\) times the deficit is the sum of the arguments in \((0,2\pi)\)
+of the nontrivial eigenvalues of the adjoint monodromy. We use Baur's
+Herglotz approximation argument \cite[\S4]{Baur} to detect Dirichlet
+modes. For the direct Green identity and shrinking-collar argument see
+also Romain Speciel \cite[\S\S1--2]{Speciel}.
+
+We need only lower bounds on the phase sum. Sections~\ref{sec:transport}
+and~\ref{sec:phases} give a self-contained derivation of the unitary
+transport, the Herglotz spectral input and the finite-dimensional phase
+estimates yielding \eqref{eq:two} and \eqref{eq:phase} for smooth strictly
+convex domains. In particular, neither theorem requires a result from
+an unrefereed preprint. We compress the positive generator, not the
+boundary equation. Sampling the resulting phases in carefully ordered
+arcs avoids assigning branches to the infinite-dimensional spectrum
+at its accumulation point.
+
+The quantitative problem is to detect a total phase of order \(P\) at
+unit energy. We center two angular packets at a boundary point and
+reflect one across the tangent. Their scalar waves agree on the tangent,
+so their difference approximately solves the transport equation on a
+short arc. On the rest of the curve the transport error is integrable
+independently of its length. Comparing the two orientations up to the
+second intersection with the normal detects an order-one displacement.
+Sections~\ref{sec:packets} and~\ref{sec:displacement} construct enough
+such vectors at a common base point and bound their Gram operator.
+Section~\ref{sec:thin} treats long, narrow domains by mixed boundary
+conditions on rectangles. A short-path polynomial estimate in
+Section~\ref{sec:bounded} gives an explicit constant on the remaining
+bounded range. Section~\ref{sec:approximation} removes regularity.
+For Theorem~\ref{thm:quarter}, Section~\ref{sec:asymptotic} uses a
+sharper phase test and compares the Gram operator on short windows with
+a Fourier multiplier of norm at most one. No fixed-domain Weyl remainder
+or hypothesis on billiard trajectories enters the proof.
+
+\subsection{Normalization and elementary geometry}
+
+Since \(\lambda_j(t\Omega)=t^{-2}\lambda_j(\Omega)\), dilation by
+\(\sqrt\lambda\) reduces the problem to energy one. Until
+Section~\ref{sec:approximation}, all geometric quantities refer to the
+scaled domain, whose boundary we first assume to be \(C^\infty\) with
+strictly positive curvature. Write
+\[
+ N=N_D(\Omega,1),\qquad \Delta=\frac{A}{4\pi}-N .
+\]
+It suffices for \eqref{eq:deficit} to show \(\Delta\ge cP\) when \(N\ge1\).
+We distinguish the deficit \(\Delta\) from the differential operator
+\(\Delta_x\). The variational characterization used below counts the
+maximal dimension of a subspace on which the energy does not exceed
+the squared \(L^2\) norm. Indeed, zero extension into a containing square
+gives compactness of the form-domain embedding by the sine expansion
+on the square: the squared \(L^2\) tail above energy \(M\) is bounded by
+\(M^{-1}\) times the energy. The characterization then follows by
+expansion in the Dirichlet eigenbasis, taking the orthogonal complement
+of the modes of energy at most one for the upper bound.
+
+For any convex body of nonempty interior, write \(w(\alpha)\) for its
+projection length in direction \(\omega(\alpha)=(\cos\alpha,\sin\alpha)\).
+The projection along the boundary has variation \(2w(\alpha)\), since it
+is monotone on each of the two arcs between the extreme support lines.
+Integrating the absolute projected unit tangent over \(0\le\alpha\le\pi\)
+gives \(2\) at almost every point, and hence
+\[
+ P=\int_0^\pi w(\alpha)\dd\alpha,\qquad 2D\le P\le\pi D .
+\]
+One may first argue for polygons: the formula bounds the lengths of
+all inscribed polygons by \(\pi D\), giving rectifiability, and the
+widths converge uniformly for inscribed polygons with mesh tending to
+zero. The lower bound follows by projecting a diameter segment. The
+formula also proves perimeter monotonicity under convex inclusion.
+The two coordinate widths are at most \(D\), giving \(A\le D^2\).
+
+\section{Boundary transport and the spectral input}\label{sec:transport}
+
+\subsection{The positive generator}
+
+Identify \(\R^2\) with \(\C\). Inner products are linear in the first
+entry. On \(\Hil=\ell^2(\{1,2,\ldots\})\), let \(Se_j=e_{j+1}\) and
+let \(E\) be the orthogonal projection onto \(\C e_1\). The transport
+of Tang and Wang \cite{TW} is defined by the real-linear map
+\begin{equation*}\tag{3}\label{eq:commutator}
+ B(v)=\frac i2(\bar v S+vS^*),\qquad
+ [B(v),B(w)]=\frac i2\operatorname{Im}(\bar v w)E .
+\end{equation*}
+Indeed \(S^*S=I\), \(SS^*=I-E\), and \(B(v)^*=-B(v)\),
+\(\norm{B(v)}\le |v|\). The opposite sign convention for \(B\) in
+\cite{TW} is equivalent by conjugation with \(e_j\mapsto(-1)^j e_j\).
+Along an oriented piecewise smooth path \(z\),
+let \(T\) denote propagation by \(y'=B(z')y\). Successive integration
+from the identity gives an operator series whose term of order \(j\)
+has norm at most \(\operatorname{length}(z)^j/j!\). Skew-adjointness
+preserves inner products, and reversal gives the inverse, so the
+propagators are unitary. The transport once around \(\partial\Omega\)
+counterclockwise from \(p\) is denoted by \(V\). Moving the base point
+conjugates \(V\) by the transport between the two base points.
+
+Place the origin in \(\Omega\) and let \(\gamma:[0,P]\to\partial\Omega\)
+be the positive arclength parametrization starting at \(p\). For
+\(0\le r\le1\), travel straight from \(0\) to \(rp\), traverse
+\(r\gamma\), and return straight to \(0\). Write \(U(r)\) for the full
+transport and \(T_r(s)\) for the transport from \(0\) up to
+\(r\gamma(s)\) on the traversal. Thus \(U(0)=I\), and \(U(r)\) is
+unitarily conjugate to the boundary monodromy \(V_r\) based at \(rp\),
+with \(V_1=V\). For the outward unit normal \(\nu\), we have
+\begin{equation*}\tag{4}\label{eq:generator}
+ \begin{aligned}
+  U'(r)&=-iU(r)G(r),\qquad \tr G(r)=rA,\\
+  G(r)&=\frac r2\int_0^P (\gamma\cdot\nu)\,T_r(s)^*E T_r(s)\dd s\ge0 .
+ \end{aligned}
+\end{equation*}
+To see this, parametrize the whole loop by \(z(r,t)\) with fixed
+parameter intervals for its three pieces, and denote the partial
+transport by \(T\). Differentiating on each piece gives
+\[
+ \partial_t\bigl[T^*(\partial_r T-B(z_r)T)\bigr]
+ =T^*[B(z_t),B(z_r)]T .
+\]
+The mixed derivatives of \(z\) cancel. The bracketed expression is
+continuous at the joins; the endpoint terms involving \(z_r\) vanish
+because both endpoints are fixed at \(0\). The commutator vanishes on
+the radial pieces. On the middle piece, in parameter \(s\),
+\(\nu=-i\gamma'\) and
+\(\operatorname{Im}(\overline{z_s}z_r)=-r\gamma\cdot\nu\).
+Integration gives \(U^*U'=-iG\) by \eqref{eq:commutator}.
+Convexity gives \(\gamma\cdot\nu>0\), and the trace of the conjugated
+projection is one. Thus the divergence theorem gives the trace in
+\eqref{eq:generator}. The integrand is trace-norm continuous, as is
+seen by writing the projection onto \(T_r(s)^*e_1\) as a rank-one
+operator. Integration of \(U'\) now shows that \(U(r)-I\) is trace class.
+
+\subsection{The missing Fourier coefficient}
+
+Put \(\dd\sigma=\dd\theta/(2\pi)\) on \(\T=\R/(2\pi\mathbb Z)\) and
+write \(\omega=\omega(\theta)\). For \(a\in L^2(\T,\mathrm d\sigma)\)
+define the Herglotz wave and its vector of positive Fourier coefficients by
+\[
+ h_a(z)=\int_{\T}a(\theta)e^{iz\cdot\omega}\dd\sigma,\qquad
+ J_a(z)_n=\int_{\T}a(\theta)e^{iz\cdot\omega-in\theta}\dd\sigma,
+ \quad n\ge1 .
+\]
+The scalar field solves \((-\Delta_z-1)h_a=0\), and Parseval gives
+\(\norm{J_a(z)}\le\norm{a}_2\). Since
+\(2z'\cdot\omega=\overline{z'}e^{i\theta}+z'e^{-i\theta}\), differentiation
+in \(L^2\) along a path and variation of constants give
+\begin{equation*}\tag{5}\label{eq:missing}
+ \begin{aligned}
+  J_a'&=B(z')J_a+\tfrac i2\overline{z'}\,h_a e_1,\\
+  \norm{T_{z_0\to z_1}J_a(z_0)-J_a(z_1)}
+  &\le\tfrac12\int_{z_0\to z_1}|h_a|\dd s .
+ \end{aligned}
+\end{equation*}
+The only omitted coefficient in the transport is the zeroth one.
+Centering the phases at \(q\), that is, replacing \(z\) by \(z-q\),
+amounts to multiplying \(a\) by \(e^{-iq\cdot\omega}\) and preserves
+\eqref{eq:missing}.
+
+\subsection{Interior approximation}
+
+We give the special case of Herglotz approximation needed in the
+argument of \cite[\S4]{Baur}; compare Weck \cite{Weck} and
+\cite[Lemma~4.3]{Baur}. This step avoids any summability assumption
+on the boundary jets of a Dirichlet eigenfunction.
+
+\begin{lemma}\label{lem:runge}
+If \(0<r<r_0\) and \((-\Delta_x-1)u=0\) in \(r_0\Omega\), then
+\(u\) can be approximated in \(C^1(\overline{r\Omega})\) by waves \(h_a\).
+\end{lemma}
+
+\begin{proof}
+Take \(r<r'<r_0\) and \(B=r'\Omega\). The inclusions of the three
+homothetic domains are compact since \(0\in\Omega\). Represent a
+continuous linear functional on \(L^2(B)\) annihilating all waves by
+\(v\mapsto\int_B f v\dd x\), extending \(f\) by zero. Fubini and the
+arbitrariness of \(a\) show that \(\int f(x)e^{ix\cdot\omega}\dd x=0\)
+for almost every direction, hence for every direction by continuity.
+Thus \(\widehat f\) vanishes on the unit circle.
+
+We detail the exterior uniqueness argument. The outgoing fundamental
+solution \(\Phi\) of \(-\Delta_x-1\) in two dimensions is radial, with
+\[
+ \Phi(x)=c_* |x|^{-1/2} e^{i|x|}+O(|x|^{-3/2})
+ \qquad (|x|\to\infty),\qquad c_*\ne0 .
+\]
+For a direct construction, a radial Fourier mode of angular order
+\(n\in\mathbb Z\), written \(t^{-1/2}v(t)\) at radius \(t\), satisfies
+\(v''+v=(n^2-1/4)t^{-2}v\). On a sufficiently distant half-line the
+equation
+\[
+ v(t)=e^{it}+\int_t^\infty\sin(s-t)(n^2-1/4)s^{-2}v(s)\dd s
+\]
+is a contraction on bounded continuous functions. Its solution and
+derivative differ from \(e^{it}\) and \(ie^{it}\) by \(O_n(t^{-1})\).
+It and its conjugate form a basis by their nonzero Wronskian, and
+continue to \(t>0\). These are the outgoing and incoming Hankel modes
+after multiplication by \(t^{-1/2}\), up to normalization. For \(n=0\)
+the real regular radial solution is
+\(j(t)=\sum_{k\ge0}(-t^2/4)^k/(k!)^2\), by substitution. Near zero a
+second solution is \(j(t)\int^t (s j(s)^2)^{-1}\dd s=\log t+O(1)\).
+The outgoing mode has a nonzero logarithmic coefficient, since otherwise
+it and its conjugate would both be regular and proportional. Normalize
+that coefficient to \(-1/(2\pi)\). The flux \(-2\pi t\Phi'(t)\to1\)
+and local integrability give \((-\Delta_x-1)\Phi=\delta_0\) by integration
+over the complement of a shrinking disk.
+
+Now \(w=\Phi*f\) satisfies \((-\Delta_x-1)w=f\). For \(x=t\omega\),
+expanding \(|t\omega-y|=t-\omega\cdot y+O(t^{-1})\) on \(\supp f\)
+gives
+\[
+ w(t\omega)=c_* t^{-1/2}e^{it}\widehat f(\omega)+O(t^{-3/2})
+ =O(t^{-3/2})
+\]
+uniformly in direction. Outside a disk containing \(\overline B\),
+each angular Fourier coefficient is a combination of the two modes just
+constructed. After multiplication by \(t^{1/2}\) it tends to zero, so
+both coefficients vanish: evaluate the leading combination of
+\(e^{it},e^{-it}\) at \(t=2\pi k\) and \(t=2\pi k+\pi/2\) as
+\(k\to\infty\). Thus \(w\) vanishes outside the disk and, by analyticity,
+on the connected complement of \(\overline B\). Here analyticity follows
+also by observing that \(e^s w(x)\) is harmonic in \((x,s)\) there.
+
+Choose \(\zeta\in C_c^\infty(r_0\Omega)\) equal to one near
+\(\overline B\). In the distributional pairing,
+\[
+ \int_B f u\dd x=\ip{(-\Delta_x-1)w}{\zeta u}
+ =\ip{w}{(-\Delta_x-1)(\zeta u)}=0,
+\]
+since \(\supp w\subset\overline B\). Duality proves the \(L^2(B)\)
+approximation. For the difference \(v\) of two solutions, the harmonic
+extension \(e^s v(x)\) equals its convolution with a smooth radial bump
+of mass one supported in a sufficiently small ball around the origin,
+locally near \(\overline{r\Omega}\times\{0\}\). Differentiating the
+bump and using Cauchy--Schwarz bounds the required \(C^1\) norm by a
+constant times \(\norm{v}_{L^2(B)}\). This proves the assertion.
+\end{proof}
+
+\subsection{Dirichlet modes in an open spectral arc}
+
+\begin{proposition}\label{prop:input}
+Suppose \(0<r_0\le1\) and \(r_0^2\) is a Dirichlet eigenvalue on
+\(\Omega\) of multiplicity \(m\). For each \(0<\eta<\pi\) and all \(r\)
+sufficiently close to \(r_0\) from below, \(U(r)\) has at least \(m\)
+eigenvalues, with multiplicities, in \(\{e^{i\alpha}:0<\alpha<\eta\}\).
+\end{proposition}
+
+\begin{proof}
+Consider the eigenspace at energy one on \(r_0\Omega\), with its
+\(L^2\) norm. We use the collar argument of \cite[\S4]{Baur} and
+\cite[\S\S1--2]{Speciel}. Write \(d=r_0-r>0\). Uniformly for \(u\)
+on the unit sphere of this space,
+\begin{equation*}\tag{6}\label{eq:collar}
+ \begin{aligned}
+ \int_{r\Omega} (|\nabla u|^2-|u|^2)\dd x
+ &=-d\int_{\partial(r_0\Omega)}\frac{x\cdot\nu}{r_0}
+           |\partial_\nu u|^2\dd s+O(d^2)\\
+ &\le -c_0 d
+ \end{aligned}
+\end{equation*}
+for some \(c_0>0\) and small \(d\). Indeed, the integral is zero at
+\(r_0\); differentiation under dilation gives the boundary integral
+with normal speed \(x\cdot\nu/r_0\), since \(u=\partial_s u=0\) there.
+The weight is strictly positive. If the integral vanished then both
+Cauchy data would vanish, so zero extension would give a compactly
+supported Helmholtz solution on \(\R^2\). Its continuous Fourier transform
+would vanish off the unit circle and hence everywhere. Compactness of
+the unit sphere in this finite-dimensional space gives the strict
+uniform bound. Smooth Dirichlet boundary regularity gives uniform
+\(C^2\) bounds on that sphere, so Taylor expansion along the dilation
+also gives \(u,\partial_s u=O(d)\) on \(\partial(r\Omega)\).
+
+For clarity, the regularity just used can be obtained locally as follows.
+Flatten a boundary patch into a half-rectangle with coordinates \((s,t)\),
+\(t>0\). In these coordinates \(-\operatorname{div}(a\nabla u)=b u\)
+with smooth coefficients, \(a\) uniformly positive definite and zero
+trace for \(u\) at \(t=0\). All tangential derivatives belong locally
+up to the edge to \(H^1\) with zero trace. Indeed, assume this through
+order \(j\), apply a tangential difference quotient \(D_h\) to the
+equation differentiated \(j\) times in \(s\), and put
+\(w_h=D_h\partial_s^j u\). Its equation has principal coefficient
+\(a(s+h,t)\) and right side \(F_h+\operatorname{div} B_h\), with
+\(F_h,B_h\) bounded in \(L^2\) on a smaller patch: the terms involve
+at most one difference quotient of \(\partial_s^j u\) or of
+\(\nabla\partial_s^k u\) for \(k<j\), besides bounded coefficient
+derivatives. Here \(\norm{D_h v}_2\le\norm{\partial_s v}_2\) on a
+slightly larger patch, by integration along segments. Testing with
+\(\zeta^2\bar w_h\), where \(\zeta\) cuts off away from the other three
+edges, and absorbing the terms linear in \(\zeta\nabla w_h\) gives
+\[
+ \norm{\zeta\nabla w_h}_2^2\le C\bigl(\norm{w_h}_2^2+
+ \norm{F_h}_2^2+\norm{B_h}_2^2\bigr).
+\]
+Weak compactness proves the induction step. Solving the equation for
+\(\partial_t^2 u\) and differentiating inductively gives all higher normal
+derivatives in \(L^2\), since the right side after solving contains at
+most one normal derivative of \(u\). Sobolev embedding gives the claimed
+regularity. No estimate uniform in the domain is needed in this step.
+
+By Lemma~\ref{lem:runge}, approximate each vector of an orthonormal
+basis by a Herglotz wave to \(C^1(\overline{r\Omega})\) error at most
+\(d^2\), and extend the choice of density linearly. The resulting wave
+\(h=h_a\) for a unit vector \(u\) has error at most \(\sqrt m\,d^2\).
+In particular \(h,\partial_s h=O(d)\) on the smaller boundary and
+its energy integral differs from that of \(u\) by \(O(d^2)\).
+
+Let \(v=J_a(rp)\) and let \(y\) solve the homogeneous transport with
+initial value \(v\) on \(\partial(r\Omega)\), now parametrized by its
+own arclength with unit tangent \(z'\). By \eqref{eq:missing},
+\(\norm{y-J_a}=O(d)\) throughout the traversal. Skew-adjointness gives
+\((\ip{y}{J_a})'=-(i/2)z'y_1\bar h\), whence
+\begin{equation*}\tag{7}\label{eq:green}
+ \begin{aligned}
+  2i\ip{(V_r-I)v}{v}
+  &=\int_{\partial(r\Omega)} z'y_1\bar h\dd s\\
+  &=\int_{r\Omega} (|\nabla h|^2-|h|^2)\dd x+O(d^2) .
+ \end{aligned}
+\end{equation*}
+In fact, replacing \(y_1\) by \(J_{a,1}\) costs \(O(d^2)\) because
+\(h=O(d)\). Differentiation of the plane waves, with \(\nu=-iz'\), gives
+\(z'J_{a,1}=\partial_\nu h-i\partial_s h\). The tangential contribution
+is \(O(d^2)\), and Green's identity gives the second line. None of these
+errors depends on a bound for the norms of the densities.
+
+It follows from \eqref{eq:collar} and \eqref{eq:green} that
+\(\operatorname{Im}\ip{(V_r-I)v}{v}\ge c_0d/4\) for small \(d\), whereas
+the real part is \(O(d^2)\). In particular the linear map \(u\mapsto v\)
+is injective. On its \(m\)-dimensional image the form
+\[
+ \operatorname{Re}\bigl(e^{-i\eta/2}\ip{(V_r-I)v}{v}\bigr)
+\]
+is positive definite for sufficiently small \(d\), because the imaginary
+part enters with coefficient \(\sin(\eta/2)>0\). Its multiplier at
+\(e^{i\alpha}\) is \(\cos(\alpha-\eta/2)-\cos(\eta/2)\), positive exactly
+on the stated open arc. The spectral projection of that arc must be
+injective on the image. Since \(V_r-I\) is compact and normal, the
+spectrum off \(1\) consists of eigenvalues of finite multiplicity.
+Conjugation to \(U(r)\) proves the proposition without counting any
+spectral mass at \(1\).
+\end{proof}
+
+\section{Finite-dimensional phase tracking}\label{sec:phases}
+
+For a positive trace-class operator \(G\) let \(K_n(G)\) be the sum of
+its \(n\) largest eigenvalues, padded with zeros if necessary, and put
+\(K_0(G)=0\). We write \(\norm{\cdot}_{\HS}\) for the Hilbert--Schmidt
+norm. The two basic bounds are
+\begin{equation*}\tag{8}\label{eq:two}
+ \boxed{\displaystyle
+ 4\pi\Delta\ge\norm{I-V}_{\HS}^2,\qquad
+ 2\pi\Delta\ge\int_0^1\bigl(\tr G(r)-K_N(G(r))\bigr)\dd r .}
+\end{equation*}
+The first would also follow from Baur's formula \cite{Baur} and
+\(1-\cos x\le x\) for \(x\ge0\). The second uses the partial trace
+principle of Tang and Wang \cite{TW}. We prove both, and the sharper
+phase test \eqref{eq:phase}, by tracking only finitely many eigenvalues
+at a time.
+
+\subsection{Compression of the generator}
+
+Let \(Q_\ell\) project onto the first \(\ell\) coordinates. Solve
+\[
+ U_\ell'=-iU_\ell G_\ell,\qquad U_\ell(0)=I,\qquad
+ G_\ell=Q_\ell G Q_\ell,
+\]
+extending the finite-dimensional solution by the identity on the
+orthogonal complement. We have \(G_\ell\to G\) uniformly in trace norm:
+the convergence holds for fixed finite-rank operators, hence for each
+trace-class operator by approximation, and is uniform on the compact
+image of \([0,1]\) by a finite-net argument. Differentiating
+\(U_\ell U^*\) gives
+\[
+ \sup_{0\le r\le1}\norm{U_\ell(r)-U(r)}_1
+ \le\int_0^1\norm{G_\ell(r)-G(r)}_1\dd r\longrightarrow0,
+\]
+where the subscript \(1\) on operators denotes trace norm.
+
+In dimension \(\ell\), write the eigenvalues of \(U_\ell(r)\) as
+\(e^{-i\theta_j(r)}\), with continuous lifts starting at zero. We justify
+the choice of piecewise real analytic eigenvectors and lifts, including
+at multiple eigenvalues. The iterated integrals for \(T_r\) form a power
+series in \(r\) converging uniformly on bounded sets. Consequently
+\(G_\ell\) and the solution \(U_\ell\) are real analytic in \(r\).
+Locally take \(i\log U_\ell\) with a cut missing the spectrum. This is
+an analytic Hermitian matrix family, as follows by integrating the
+logarithm against the resolvent on fixed surrounding contours.
+
+Here is the finite-dimensional argument for Rellich's one-parameter
+diagonalization theorem \cite{Rellich}.
+At a point where the Hermitian matrix has distinct spectral clusters,
+their projections are analytic by the same contour integral. Projecting
+fixed bases at the point and applying Gram--Schmidt gives local analytic
+orthonormal frames. Induct on dimension in these smaller blocks. At a
+scalar matrix, subtract the scalar analytic function given by the
+normalized trace times the identity. If the difference vanishes
+identically nearby, any fixed basis suffices. Otherwise divide by the
+first nonzero power of the parameter difference in its Taylor series.
+The value of the quotient at the point is nonzero and traceless, hence
+nonscalar; apply the preceding splitting to it. Its diagonalization
+also diagonalizes the original family. This proves the local assertion,
+starting from dimension one. A finite subdivision, permuting labels and
+adding multiples of \(2\pi\) at the joins, gives continuous lifts on
+\([0,1]\) and analytic orthonormal eigenvectors \(u_j\) on each piece.
+
+Differentiate the eigenvector equation on each piece and pair with
+\(u_j\). The terms involving \(u_j'\) cancel by unitarity, so
+\[
+ \theta_j'=\ip{G_\ell u_j}{u_j}\ge0,\qquad
+ \sum_{j=1}^\ell\theta_j(1)=\int_0^1\tr G_\ell(r)\dd r .
+\]
+For any fixed subset \(J\) of at most \(N\) labels,
+\[
+ \sum_{j\in J}\theta_j(1)\le\int_0^1 K_N(G(r))\dd r .
+\]
+Indeed the derivatives sum to the trace of \(G\) on the span of those
+orthonormal vectors. In an eigenbasis of \(G\) this is a weighted sum
+of its eigenvalues with weights in \([0,1]\) of sum \(|J|\), at most
+\(K_N(G)\). This is the Ky Fan bound \cite{Fan} in the form needed here.
+
+\subsection{Counting turns without repetition}
+
+Fix \(0<\varepsilon<1\). List in increasing order the distinct
+\(r_i\in(0,1]\) for which \(r_i^2\) is a Dirichlet eigenvalue and let
+\(m_i\) be the multiplicities. Thus \(\sum_i m_i=N\). Take disjoint left
+neighborhoods of these finitely many points. In them choose times \(t_i\)
+in \emph{reverse order}, together with arcs
+\[
+ \mathcal A_i=\{e^{i\alpha}:a_i<\alpha<b_i\},\qquad
+ 0<a_i<b_i<\varepsilon,\qquad b_i<a_{i+1}
+\]
+where the last condition is imposed whenever there is a next index.
+For the last index apply Proposition~\ref{prop:input} with
+\(\eta=\varepsilon\) and enclose a finite selection of at least \(m_i\)
+eigenvalues of \(U(t_i)\) strictly inside the arc. At each earlier index
+do the same with \(\eta=a_{i+1}\). In particular the time \(r_i=1\),
+if present, is tested from the left just like any other endpoint.
+
+For all sufficiently large \(\ell\), each \(U_\ell(t_i)\) still has
+at least \(m_i\) eigenvalues in \(\mathcal A_i\). Indeed enclose the
+selected distinct eigenvalues by disjoint small circles avoiding the
+spectrum, with interiors meeting the unit circle only inside the arc.
+The corresponding spectral projections converge in norm by the
+resolvent identity. Projections at distance less than one are injective
+on one another's ranges, so their ranks agree. The identity summand
+contributes nothing to these arcs.
+
+At time \(t_i\) select \(m_i\) distinct labels in the arc. A selected
+lift is \(2\pi h-\alpha\) for an integer \(h\ge1\), since it is
+nonnegative. On any one label the successive selected \(\alpha\)'s
+strictly increase. Monotonicity of the lift therefore forces \(h\) to
+increase by at least one on each subsequent selection. If \(n_j\)
+counts the selections on label \(j\), then
+\[
+ \sum_j n_j=N,\qquad
+ x_j:=\theta_j(1)-2\pi n_j\ge-\varepsilon\ind_{\{n_j>0\}} .
+\]
+When \(N=0\) the selections are empty and all \(n_j=0\); the same
+relations hold. Summing on the at most \(N\) used labels gives
+\(2\pi N-N\varepsilon\le\int_0^1 K_N(G(r))\dd r\). Letting
+\(\varepsilon\downarrow0\) and using
+\(\int_0^1\tr G(r)\dd r=A/2\) proves the second part of \eqref{eq:two}.
+
+For \(x\ge0\), integration of \(\sin t\le1\) gives \(1-\cos x\le x\).
+For \(-\varepsilon\le x<0\), use \(1-\cos x\le x^2/2\). Thus
+\[
+ x_j\ge 1-\cos x_j-2\varepsilon\ind_{\{n_j>0\}} .
+\]
+The cosine is unchanged by subtraction of complete turns. Summing over
+all labels yields
+\[
+ \int_0^1\tr G_\ell(r)\dd r-2\pi N
+ \ge \tfrac12\norm{I-U_\ell(1)}_{\HS}^2-2N\varepsilon .
+\]
+Trace-norm convergence implies Hilbert--Schmidt convergence of the
+differences. First let \(\ell\to\infty\), then \(\varepsilon\downarrow0\),
+and use the conjugacy of \(U(1)\) and \(V\). This proves the first part
+of \eqref{eq:two}.
+
+\subsection{A phase test retaining the imaginary part}\label{sec:phasetest}
+
+For a unitary \(W\) set
+\[
+ Z(W)=\tfrac\pi2(I-\operatorname{Re}W)+\operatorname{Im}W,\qquad
+ Z(W)_+=\max\{Z(W),0\}
+\]
+by self-adjoint functional calculus, where \(\operatorname{Re}W=(W+W^*)/2\)
+and \(\operatorname{Im}W=(W-W^*)/(2i)\). At \(e^{-ix}\) the positive
+part has multiplier
+\[
+ F(x)=\bigl[\tfrac\pi2(1-\cos x)-\sin x\bigr]_+ .
+\]
+We claim \(x\ge F(x)\) for \(x\ge0\). On \([0,2\pi]\) the function
+\(x+\sin x-(\pi/2)(1-\cos x)\) vanishes at \(0\) and \(\pi\). Its derivative
+\[
+ 2\cos(x/2)\bigl(\cos(x/2)-(\pi/2)\sin(x/2)\bigr)
+\]
+has signs \(+,-,+\) in that order, changing at \(2\arctan(2/\pi)\)
+and \(\pi\). The function is therefore nonnegative. Periodicity of \(F\)
+gives the claim on the remaining half-line. For \(-\varepsilon\le x<0\),
+\(F(x)\le\pi\varepsilon^2/4+\varepsilon\), so \(x\ge F(x)-3\varepsilon\).
+With the same labels as before,
+\[
+ \int_0^1\tr G_\ell(r)\dd r-2\pi N
+ \ge\tr Z(U_\ell(1))_+-3N\varepsilon .
+\]
+Only the used labels can incur a loss. The positive parts converge in
+operator norm by uniform polynomial approximation of the positive-part
+function on a common bounded interval. For any finite orthonormal
+system, the sum of the diagonal entries of the limiting positive
+operator is bounded by the lower limit of the traces. Taking the
+supremum over these systems, then letting \(\varepsilon\downarrow0\)
+and conjugating, proves
+\[
+ \tr Z(V)_+\le 2\pi\Delta .
+\]
+This is \eqref{eq:phase} below. The argument uses no phase enumeration
+at the essential spectral point of the original path.
+
+\section{Angular packets and transport errors}\label{sec:packets}
+
+Use the real \(2\pi\)-periodic cutoff given on \([0,2\pi)\) by
+\[
+ a(\alpha)=
+ \begin{cases}
+  \sqrt{32}\,\sin^2\!\bigl(6(\alpha-\pi/6)\bigr),&\pi/6\le\alpha\le\pi/3,\\
+  0,&\text{otherwise}.
+ \end{cases}
+\]
+Both \(a\) and \(a'\) vanish at the endpoints of its support. The
+substitution \(u=6(\alpha-\pi/6)\) reduces the integrals to \([0,\pi]\),
+where the means of \(\sin^4u,\sin^2(2u),\cos^2(2u)\) are respectively
+\(3/8,1/2,1/2\). In \(L^2(\mathrm d\sigma)\) this gives
+\[
+ \norm{a}_2=1,\qquad \norm{a'}_2=\sqrt{48}<7,\qquad
+ \norm{a''}_2=\sqrt{6912}<84 .
+\]
+The bounds are unchanged by translation and reflection.
+
+\subsection{Nonstationary phases}
+
+Suppose that on the amplitude support a real phase satisfies
+\( |\Phi'|\ge H/k\), \(|\Phi''|,|\Phi'''|\le H\), where \(H,k>0\).
+For a cutoff or a product of two cutoffs as above, twice integrating
+by parts gives
+\begin{equation*}\tag{9}\label{eq:ibp}
+ \left|\int g e^{i\Phi}\dd\sigma\right|
+ \le H^{-2}\bigl(k^2\norm{g''}_1+3k^3\norm{g'}_1
+                +(k^3+3k^4)\norm{g}_1\bigr).
+\end{equation*}
+Indeed the differentiated amplitude is, up to sign,
+\[
+ \left(\frac{(g/\Phi')'}{\Phi'}\right)'
+ =\frac{g''}{(\Phi')^2}-\frac{3g'\Phi''}{(\Phi')^3}
+ -\frac{g\Phi'''}{(\Phi')^3}+\frac{3g(\Phi'')^2}{(\Phi')^4} .
+\]
+There are no boundary terms: choose the cut of the angular circle
+outside the support and use the vanishing of \(g\) and \(g'\) at its ends. For
+a single cutoff the parenthesis in \eqref{eq:ibp} is at most \(600\)
+for \(k=2\) and \(4000\) for \(k=4\). For a product, Cauchy--Schwarz
+and the product rule give bounds \(1,14,2\cdot84+2\cdot7^2=266\)
+for the three \(L^1\) norms in increasing derivative order. The
+parenthesis is then at most \(1600\) for \(k=2\).
+
+\subsection{Incident and reflected fields}
+
+At a contact \(q\in\partial\Omega\) let \(\beta\) be the oriented tangent
+angle and use coordinates \((X,Y)\) centered at \(q\) along the positive
+tangent and the inward normal. Define
+\[
+ a_{\inc}(\theta)=a(\theta-\beta),\qquad
+ a_{\out}(\theta)=a(\beta-\theta),\qquad
+ F_\tau(z)(\theta)=a_\tau(\theta)e^{i(z-q)\cdot\omega},
+ \quad \tau\in\{\inc,\out\} .
+\]
+The subscripts denote incident and outgoing packets. Let \(\Pi\) be the
+projection onto Fourier frequencies \(n\ge1\) and identify its range
+with \(\Hil\). Write \(J_\tau(z)=\Pi F_\tau(z)\) and
+\(h_\tau(z)=\int F_\tau(z)\dd\sigma\), as in \eqref{eq:missing}.
+The full functions \(F_{\inc}(z),F_{\out}(z)\) have disjoint angular
+supports and are orthogonal unit vectors for each \(z\).
+
+Let \(d=|z-q|>0\) and \(\phi=(z-q)\cdot\omega\), so that
+\[
+ \phi'=-X\sin(\theta-\beta)+Y\cos(\theta-\beta).
+\]
+Convexity gives \(Y\ge0\) on the boundary. On the incident support if
+\(X\le0\), and on the outgoing support if \(X\ge0\), we have
+\(\phi'\ge(|X|+Y)/2\ge d/2\). On these respective sides,
+\begin{equation*}\tag{10}\label{eq:goodprojection}
+ |h_\tau(z)|\le\frac{600}{d^2},\qquad
+ \norm{(I-\Pi)F_\tau(z)}\le\frac{5000}{d^{3/2}}\quad(d\ge1) .
+\end{equation*}
+On either support, if instead \(\phi'\le-d/4\), then
+\begin{equation*}\tag{11}\label{eq:badprojection}
+ \norm{\Pi F_\tau(z)}\le\frac{5000}{d^{3/2}}\quad(d\ge1) .
+\end{equation*}
+The scalar estimate follows from \eqref{eq:ibp} with \(H=d,k=2\).
+For the unwanted frequencies, \(n\le0\) in \eqref{eq:goodprojection}
+and \(n\ge1\) in \eqref{eq:badprojection}, apply \eqref{eq:ibp} to
+\(\phi-n\theta\) with \(H=d+|n|\) and \(k=4\). The absolute derivative
+is at least \(H/4\), and the next two derivatives have size at most
+\(d\). Parseval and
+\[
+ 4000^2\sum_{j\ge0}(d+j)^{-4}
+ \le 4000^2\bigl(d^{-4}+d^{-3}/3\bigr)\le 5000^2 d^{-3}
+ \qquad(d\ge1)
+\]
+prove both projection estimates.
+
+\subsection{Integration on distant arcs}
+
+On any subarc on the appropriate side in \eqref{eq:goodprojection}
+that stays at distance at least \(L\) from \(q\), the error in
+\eqref{eq:missing} is at most
+\begin{equation*}\tag{12}\label{eq:far}
+ 300\int_{\partial\Omega\cap\{d\ge L\}}d^{-2}\dd s
+ \le \frac{1200\pi}{L} .
+\end{equation*}
+Indeed the part of the boundary in the closed disk of radius \(t\)
+about \(q\) is contained in the boundary of the intersection of the
+body with that disk. Perimeter monotonicity bounds its length by
+\(2\pi t\). Substituting \(d^{-2}=\int_d^\infty 2t^{-3}\dd t\) and
+interchanging integrals bounds the integral in \eqref{eq:far} by
+\(\int_L^\infty 4\pi t^{-2}\dd t=4\pi/L\). In particular the estimate
+is independent of the length of the subarc.
+
+\section{A uniform lower bound for monodromy displacement}\label{sec:displacement}
+
+Fix a diameter segment of \(\overline\Omega\). Denote by \(W\) the length
+of the projection perpendicular to this segment; it need not be the
+minimum width. The aim of this section is the implication
+\begin{equation*}\tag{13}\label{eq:wide}
+ D\ge10^{20},\quad W\ge10^7
+ \quad\Longrightarrow\quad \Delta\ge\frac{P}{20000} .
+\end{equation*}
+We will use a disk of radius \(W/6\) contained in the closed body. Indeed,
+at least one of the two extreme heights relative to the line of the
+diameter has absolute value at least \(W/2\). The triangle joining a
+point of this height to the diameter endpoints has area at least
+\(DW/4\) and semiperimeter at most \(3D/2\). Their quotient is the
+inradius of the triangle, which lies in the body by convexity.
+
+\subsection{Contacts and a common base point}\label{sec:contacts}
+
+The tangent angle increases through one full turn, since each outward
+normal occurs at exactly one point and the curvature is positive.
+Partition the angles into four consecutive intervals of length
+\(\pi/2\). The longest corresponding boundary arc has length at least
+\(P/4\). After rotating the axes, its tangent angles belong to
+\([-\pi/4,\pi/4]\). The arc is a portion of the lower graph
+\(q(t)=(t,f(t))\), \(u\le t\le v\), with \(|f'|\le1\), and its
+tangent angle \(\beta(t)\) is nondecreasing. Its projected length is
+\[
+ B_0=v-u\ge\frac{P}{4\sqrt2}>\frac P6 .
+\]
+Use \(p=q(u)\) as the base point for every input vector in this section.
+Set
+\[
+ L=10^5,\qquad \delta=10^{-12} .
+\]
+In the middle half \(I_0=[u+B_0/4,v-B_0/4]\) retain the set
+\[
+ E_0=\{t\in I_0:\beta(t+L)-\beta(t-L)\le\delta\} .
+\]
+All the indicated intervals fit since \(B_0/4>D/12>L\). Integrating
+the turning measure \(\mathrm d\beta\) first in \(t\) gives
+\[
+ \int_{I_0}\bigl(\beta(t+L)-\beta(t-L)\bigr)\dd t
+ \le 2L\bigl(\beta(v)-\beta(u)\bigr)\le\pi L .
+\]
+Consequently, using \(P\ge2\cdot10^{20}\),
+\begin{equation*}\tag{14}\label{eq:contacts}
+ |E_0|\ge\frac P{12}-\frac{\pi L}{\delta}\ge\frac P{13} .
+\end{equation*}
+Here \(|E_0|\) is measure in the abscissa, not arclength.
+
+Fix \(t\in E_0\) and put \(q=q(t)\), \(q_-=q(t-L)\), \(q_+=q(t+L)\).
+The entire boundary outside the open lower arc from \(q_-\) to \(q_+\)
+is at distance at least \(L\) from \(q\). For abscissae with
+\(|x-t|\ge L\) this follows by projection. To check the opposite side
+when \(|x-t|\le L\), let \(h(x)\) be the vertical section length on the
+full horizontal projection \([a_0,b_0]\). It is concave, being an upper
+concave graph minus a lower convex graph. Its maximum is at least
+\(W/3\) by the disk just constructed. For any nonnegative concave function
+of maximum \(H_0\) on this interval, interpolation from a maximum to
+either endpoint gives the lower bound
+\[
+ H_0\frac{\min\{x-a_0,b_0-x\}}{b_0-a_0} .
+\]
+Here both distances to the ends are at least \(D/12-L\ge D/16\),
+and \(b_0-a_0\le D\). Thus \(h(x)\ge W/48>2L\). Since
+\(|f(x)-f(t)|\le L\), the vertical separation of the upper graph from
+\(q\) exceeds \(L\). The proof uses no lower bound for \(W/D\).
+
+Use the tangent coordinates \((X,Y)\) at \(q\) from
+Section~\ref{sec:packets}. The inward normal line \(X=0\) enters the
+interior and meets the boundary again at a unique point \(z_*\): its
+intersection with the closed body is a segment, with interior points
+in \(\Omega\). On the chosen graph the derivative of \(X\) with respect
+to arclength is the cosine of the difference from \(\beta(t)\), positive
+in the interior since the angle interval has length \(\pi/2\). Thus
+the portion before \(q\) has \(X<0\) and the portion after it has
+\(X>0\). In positive order the points are
+\[
+ p\longrightarrow q_-\longrightarrow q\longrightarrow q_+
+   \longrightarrow z_*\longrightarrow p .
+\]
+Since the normal line has just two boundary intersections, \(X\le0\)
+from \(z_*\) through \(p\) to \(q\), and \(X\ge0\) from \(q\) to \(z_*\).
+In particular \(|z_*-q|\ge L\).
+
+\subsection{Transport in the two orientations}\label{sec:comparison}
+
+Let \(v_t=J_{\inc}(p)\). Write \(T_+\) and \(T_-\) for transport from
+\(p\) to \(z_*\) in the positive and negative orientations, respectively.
+Although \(z_*\) depends on the contact, \(T_-^{-1}T_+=V\) is always
+the same operator. In the reverse orientation the path lies in
+\(X\le0\) and is distant from \(q\), so \eqref{eq:far} gives
+\[
+ \norm{T_-v_t-J_{\inc}(z_*)}\le1200\pi/L .
+\]
+In the positive orientation we compare first to \(J_{\inc}\) from \(p\)
+to \(q_-\), and finally to \(-J_{\out}\) from \(q_+\) to \(z_*\).
+Each distant arc costs at most \(1200\pi/L\) by the same estimate.
+
+On the intervening arc compare to the single field
+\(J_{\inc}-J_{\out}\). The tangent angles along this arc vary by at most \(\delta\).
+The chords from \(q\) are integrals of unit tangents or of their
+negatives, so make angles at most \(\delta\) with the forward or
+backward tangent. In particular \(0\le Y\le\delta d\), where
+\(d=|z-q|\). At \(q_-\) on the outgoing support and at \(q_+\) on the
+incident support, \(\phi'/d\) would be at most \(-1/2\) for a tangent
+chord. Changing its direction by at most \(\delta\) increases that
+quantity by at most \(\delta\), so \(\phi'\le-d/4\). By
+\eqref{eq:badprojection} the extra component at each join has norm at
+most \(5000/L^{3/2}<1/1000\).
+
+Reflection of the integration variable about the tangent gives
+\[
+ h_{\inc}(z)-h_{\out}(z)
+ =\int_{\T} a(\alpha)e^{iX\cos\alpha}
+       \bigl(e^{iY\sin\alpha}-e^{-iY\sin\alpha}\bigr)
+       \frac{\mathrm d\alpha}{2\pi} .
+\]
+The scalar fields agree on the tangent line, and their difference has
+absolute value at most \(2Y\) because \(\norm{a}_1\le1\). The arc has
+length at most \(2\sqrt2 L\) and \(d\le\sqrt2 L\) on it. The transport
+error for the difference in \eqref{eq:missing} is therefore at most
+\(4\delta L^2\). The comparison requires no flat segment.
+
+At \(z_*\), both supports satisfy \eqref{eq:goodprojection}. Before
+projection the sum of the two fields has norm \(\sqrt2\), so
+\(\norm{J_{\inc}(z_*)+J_{\out}(z_*)}\ge\sqrt2-2/1000\).
+Transport is unitary and hence propagates each comparison error without
+amplification. Adding the two join errors, the three distant-arc errors
+and the short-arc error gives
+\begin{equation*}\tag{15}\label{eq:movement}
+ \begin{aligned}
+ \norm{(I-V)v_t}&=\norm{T_-v_t-T_+v_t}\\
+ &\ge\sqrt2-\frac4{1000}-\frac{3600\pi}{L}-4\delta L^2>\frac65 .
+ \end{aligned}
+\end{equation*}
+The last strict inequality follows already from \(\sqrt2>7/5\) and
+\(\pi<22/7\). Stopping both comparisons on the same normal is what
+allows both angular supports to survive projection.
+
+\subsection{The Bessel bound at the base point}\label{sec:bessel}
+
+To pass from \eqref{eq:movement} to a trace, one must control how often
+the input vectors can concentrate in the same direction. Before
+projection they are
+\[
+ F_t(\theta)=a(\theta-\beta(t))e^{i(p-q(t))\cdot\omega} .
+\]
+For \(t<t'\), the angle of the chord \(q(t')-q(t)\) lies between the
+two tangent angles by convexity of the graph. On the overlap of the
+two supports, \(\theta\) minus this chord angle belongs to
+\([\pi/6,\pi/3]\) modulo \(2\pi\). The phase derivative in the inner
+product thus has magnitude at least half the chord length, which is
+itself at least \(|t-t'|\). With no overlap the product vanishes. By
+\eqref{eq:ibp}, symmetry and the unit norms,
+\[
+ |\ip{F_t}{F_{t'}}|\le \min\{1,1600/|t-t'|^2\} .
+\]
+The integral of the majorant over the real line in \(t'\) is
+\(2(40+1600/40)=160\). Hence the squared norm of synthesis
+\(b\mapsto\int_{E_0}b(t)F_t\dd t\) from \(L^2(E_0)\) is at most
+\(160\). Indeed its Gram form is bounded by integrating the majorant
+against \((|b(t)|^2+|b(t')|^2)/2\), the symmetric case of Schur's test.
+Orthogonal projection cannot increase the synthesis norm. Taking the
+adjoint gives
+\[
+ \int_{E_0}|\ip{w}{v_t}|^2\dd t\le160\norm{w}^2
+ \qquad(w\in\Hil) .
+\]
+Apply this to \((I-V)^*e_j\) and sum, interchanging the nonnegative
+terms. Equations \eqref{eq:two}, \eqref{eq:contacts} and
+\eqref{eq:movement} yield
+\[
+ 4\pi\Delta\ge\norm{I-V}_{\HS}^2
+ \ge\frac1{160}\int_{E_0}\norm{(I-V)v_t}^2\dd t
+ \ge\frac{36P}{25\cdot160\cdot13} .
+\]
+Since \(36/(25\cdot160\cdot13\cdot4\pi)>1/20000\), this proves
+\eqref{eq:wide}.
+
+\section{Long domains with few transverse wavelengths}\label{sec:thin}
+
+Assume \(N\ge1\). Use coordinates in which the diameter endpoints are
+\((0,0)\) and \((D,0)\). Maximality of the diameter puts the body in
+\(0\le x\le D\), with a single point at each extreme abscissa. It also
+lies in a horizontal strip of width \(W\). Extending a test function by
+zero in this strip and expanding in transverse Dirichlet sines gives
+\(\int|\partial_y u|^2\ge(\pi/W)^2\int|u|^2\). Hence \(W\ge\pi\).
+We will show that
+\begin{equation*}\tag{16}\label{eq:thin}
+ D\ge10^4W^2\quad\Longrightarrow\quad \Delta\ge\frac{D}{64\pi} .
+\end{equation*}
+
+\subsection{The gap in the transverse sum}
+
+For \(h>0\) put
+\[
+ S(h)=\sum_{j\ge1}\sqrt{\bigl(1-(\pi j/h)^2\bigr)_+},\qquad
+ \mathcal B(h)=h/4-S(h) .
+\]
+We have
+\begin{equation*}\tag{17}\label{eq:transverse}
+ h/4-S(h)\ge0,\qquad h/4-S(h)\ge1/16\quad(h\ge\pi/8) .
+\end{equation*}
+For \(0<h<\pi\) the sum vanishes and \(\pi/32>1/16\). Otherwise set
+\(b=h/\pi\), \(m=\lfloor b\rfloor\), and
+\(F(x)=\sqrt{1-(x/b)^2}\) on \([0,b]\). Its integral is \(h/4\).
+The graph on each unit interval lies above its chord. Subtracting
+\(S(h)=\sum_{j=1}^m F(j)\) from the resulting trapezoidal bound gives
+\[
+ \mathcal B(h)\ge\tfrac12(1-F(m))+\int_m^b F(x)\dd x
+ \ge\tfrac12(1-\sqrt3/2)>1/16,
+\]
+since \(m/b\ge1/2\). The argument includes integral \(b\), in which case
+the last summand of \(S(h)\) is zero.
+
+\subsection{Mixed boundary conditions on enclosing rectangles}
+
+Write \(f\le0\le g\) for the lower and upper boundary graphs over the
+diameter. Both vanish at the endpoints. The section length \(g-f\) is
+concave, with maximum at least \(W/2\) because
+\(\max g+\max(-f)=W\). Interpolation to the endpoints gives
+\(g-f\ge W/8\) on the central half of \([0,D]\).
+
+Partition \([0,D]\) into \(M\) equal intervals \(I_j\) of length
+\(\ell=D/M\). For the moment \(M\) is arbitrary. Enclose each piece
+in the rectangle over \(I_j\) of height
+\(h_j=\sup_{I_j}g-\inf_{I_j}f\), with horizontal sides at these two
+levels. Use Dirichlet conditions on the horizontal sides and Neumann
+conditions on the vertical sides. Restriction after zero extension maps
+\(H^1_0(\Omega)\) into the direct sum of the rectangle form domains and
+preserves both mass and energy. Indeed a compactly supported smooth
+function after zero extension vanishes near the horizontal sides and
+the cuts have measure zero; pass to the form closure. There is no
+constraint on traces at the vertical cuts in the receiving form domains.
+The variational characterization thus bounds \(N\) by the sum of the
+closed rectangle counts.
+
+The transverse index is \(n\ge1\) and the longitudinal index is
+\(k\ge0\), with energy \((\pi n/h_j)^2+(\pi k/\ell)^2\). For each
+\(\pi n\le h_j\) there are at most
+\(1+(\ell/\pi)\sqrt{1-(\pi n/h_j)^2}\) choices of \(k\), including
+\(k=0\) at equality. The count in the rectangle is therefore at most
+\(h_j/\pi+\ell S(h_j)/\pi\). Moreover,
+\[
+ 0\le\ell\sum_{j=1}^M h_j-A
+ \le\ell(\Var f+\Var g)=2\ell W .
+\]
+In fact each vertical excess is bounded by the sum of the oscillations
+of the two graphs on the interval, and each graph goes monotonically
+to its extremum and back. Since \(h_j\le W\), we have proved for any
+\(M\) the useful inequality
+\[
+ \Delta\ge\frac1\pi\left(\ell\sum_{j=1}^M \mathcal B(h_j)
+                   -\frac{DW}{2M}-MW\right) .
+\]
+
+Now take \(M=4\lceil16W\rceil\). It is divisible by four and
+\(64W\le M\le66W\), since \(W\ge\pi\). At least half the intervals are
+central and have \(h_j\ge W/8\ge\pi/8\). Thus \eqref{eq:transverse}
+and \(D\ge10^4W^2\) give
+\[
+ \begin{aligned}
+ \Delta&\ge\frac1\pi\left(\frac D{32}-\frac{DW}{2M}-MW\right)\\
+ &\ge\frac D\pi\left(\frac1{32}-\frac1{128}-\frac{66}{10^4}\right)
+ \ge\frac{D}{64\pi} .
+ \end{aligned}
+\]
+This proves \eqref{eq:thin}. In particular, when \(D\ge10^{20}\) and
+\(W<10^7\), the hypothesis of \eqref{eq:thin} holds and
+\(D/(64\pi)\ge P/(64\pi^2)>P/20000\). Together with \eqref{eq:wide}
+this settles the entire large-diameter range for positive counts.
+
+\section{An explicit constant on the bounded range}\label{sec:bounded}
+
+Strict P\'olya and compactness of convex bodies of bounded diameter and
+inradius bounded below suggest a qualitative argument on the remaining
+range. Instead we exhibit a positive eigenvalue in the tail of the
+generator in \eqref{eq:two}. This gives a rational constant without any
+compactness modulus. Set
+\[
+ \begin{gathered}
+ D_*=10^{20},\qquad m=D_*^2,\qquad H=5D_*,\\
+ \rho=\bigl[100H(m+1)(8H)^m m!\bigr]^{-1},\qquad
+ b=\frac{(\rho/16)^m}{2(m+1)m!} .
+ \end{gathered}
+\]
+Our all-scale choice is
+\begin{equation*}\tag{18}\label{eq:constant}
+ \boxed{\displaystyle c=\min\left\{\frac1{20000},
+                  \frac{\rho^2 b^3}{4096D_*}\right\}.}
+\end{equation*}
+The factorial will not have to be evaluated.
+
+Suppose \(N\ge1\) and \(D\le D_*\). By \eqref{eq:two},
+\(N\le A/(4\pi)\le D^2\le m\). Since \(W\ge\pi\), the disk construction
+in Section~\ref{sec:displacement} gives a choice of origin with
+\(\overline B(0,1/4)\subset\Omega\), as \(W/6\ge\pi/6>1/4\).
+In \eqref{eq:generator} we then have \(\gamma\cdot\nu\ge1/4\).
+Before scaling by \(r\), the path from \(0\) by way of \(p\) to
+\(\gamma(s)\) has length at most \(D+P\le(1+\pi)D_*\le H\).
+
+Let \(\rho/2\le r\le\rho\), and let \(w\) be a unit vector in the span
+of \(e_1,\ldots,e_{m+1}\). Use the polynomial and the first coordinate
+\[
+ p_w(z)=\sum_{j=0}^m w_{j+1}\frac{(irz/2)^j}{j!},\qquad
+ B_w=\max_{|z|\le1/4}|p_w(z)|,\qquad
+ Y(s)=\ip{T_r(s)w}{e_1} .
+\]
+Starting at \(e_{j+1}\), an iterated integral of order less than \(j\)
+cannot reach the first coordinate. At order \(j\) every shift must lower
+the index. By \eqref{eq:commutator} each differential on the unscaled
+path is then \((ir/2)\dd z\); integration over the ordered simplex gives
+\((ir\gamma(s)/2)^j/j!\), since the path starts at zero. This includes
+the identity term for \(j=0\). All higher orders together have norm at most
+\[
+ \sum_{k\ge j+1}\frac{(rH)^k}{k!}\le3(rH)^{j+1},
+\]
+using \(rH\le1\). Cauchy's coefficient estimate on the disk gives
+\(|w_{j+1}|(r/8)^j/j!\le B_w\). Therefore
+\[
+ \begin{aligned}
+ |Y(s)-p_w(\gamma(s))|
+ &\le 3rH B_w\sum_{j=0}^m(8H)^j j!\\
+ &\le 3rH(m+1)(8H)^m m!\, B_w\le B_w/2 .
+ \end{aligned}
+\]
+Some coordinate has modulus at least \(1/(m+1)\). Applying the same
+coefficient estimate to it, using \(r/8\ge\rho/16\) and \(j\le m\),
+gives \(B_w\ge(\rho/16)^m/((m+1)m!)=2b\). The maximum modulus principle
+on \(\Omega\) gives \(\max_s|p_w(\gamma(s))|\ge B_w\), so
+\(\max_s|Y(s)|\ge b\).
+
+The transport equation and unitarity imply \(|Y'(s)|\le r\le1\).
+Since \(P\ge2D\ge2W\ge2\pi\) and \(b<1\), an interval of length \(b/2\)
+on at least one side of a maximizing point lies in \([0,P]\), even if
+that point is an endpoint. There \(|Y|\ge b/2\). It follows that
+\[
+ \ip{G(r)w}{w}\ge\frac r8\int_0^P|Y(s)|^2\dd s\ge\frac{rb^3}{64} .
+\]
+This holds on the whole unit sphere of an \((m+1)\)-dimensional space.
+By min--max, the \((m+1)\)-st eigenvalue of \(G(r)\), in decreasing
+order, is at least \(rb^3/64\). Since \(N\le m\), it belongs to the
+tail beyond \(K_N(G(r))\). The second part of \eqref{eq:two} gives
+\begin{equation*}\tag{19}\label{eq:bounded}
+ \Delta\ge\frac{b^3}{128\pi}\int_{\rho/2}^{\rho} r\dd r
+ =\frac{3\rho^2 b^3}{1024\pi}
+ \ge\frac{3\rho^2 b^3}{1024\pi^2 D_*}\,P .
+\end{equation*}
+Here \(P\le\pi D_*\), and \(3/(1024\pi^2)>1/4096\). This proves the
+claim for the constant \eqref{eq:constant} on the bounded range.
+
+\section{Outer approximation and scaling}\label{sec:approximation}
+
+Let \(K=\overline\Omega\) now be arbitrary as in Theorem~\ref{thm:all}.
+It is a convex body with interior \(\Omega\). We approximate it from
+outside, so that an eigenvalue equal to the counting threshold cannot
+be lost. Write \(h(\theta)=\max_{x\in K} x\cdot\omega(\theta)\) for its
+support function. Take nonnegative smooth approximate identities
+\(\varphi_j\) of mass one on the circle and set
+\[
+ \widetilde h_j=h*\varphi_j,\qquad
+ h_j=\widetilde h_j+\eta_j,\qquad
+ \eta_j>\norm{\widetilde h_j-h}_\infty,\qquad \eta_j\to0 .
+\]
+Convolution averages support functions of rotations of \(K\): finite
+positive weighted sums are support functions of the corresponding
+Minkowski sums. Equivalently, the positively homogeneous extension of
+the average is sublinear and is the support function of the intersection
+of its supporting half-planes, by separation. For any support function
+\(g\), testing a maximizing point at \(\theta\) in the two neighboring
+directions gives
+\[
+ g(\theta+t)+g(\theta-t)\ge 2\cos(t)g(\theta) .
+\]
+It follows that \(\widetilde h_j+\widetilde h_j''\ge0\), so
+\(h_j+h_j''\ge\eta_j>0\). Adding \(\eta_j\) amounts to adding a disk.
+The resulting body \(K_j\) has smooth boundary of strictly positive
+curvature: the contact at normal \(\omega\) is
+\(h_j\omega+h_j'\omega'\), by differentiating the supporting inequality
+at equality, and its derivative is \((h_j+h_j'')\omega'\). These contacts
+exhaust the boundary. A repeated contact for distinct normals would be
+constant over the intervening normal cone, contrary to the positive
+speed.
+
+Comparison of support functions gives
+\[
+ K\subset\operatorname{int} K_j,\qquad
+ K_j\subset K+\norm{h_j-h}_\infty\,\overline B(0,1) .
+\]
+Indeed strict separation detects failure of inclusion, and the positive
+minimum of \(h_j-h\) permits a small disk to be added to \(K\) in the
+first inclusion. Thus \(K_j\to K\) in Hausdorff distance. The diameters
+and perimeters converge, by taking the maximum and the integral of the
+widths \(h_j(\theta)+h_j(\theta+\pi)\), respectively. Areas converge by
+squeezing between \(K\) and its shrinking outer parallel bodies; the
+rectifiable boundaries have area zero.
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}]
+For smooth domains the positive-count estimate at one follows from
+\eqref{eq:wide}, \eqref{eq:thin} and \eqref{eq:bounded}. For zero count
+the positive-part bound is automatic. By zero extension of the Dirichlet
+form domain, \(N_D(\Omega,1)\le N_D(\operatorname{int} K_j,1)\), also
+for the closed count. Apply the smooth estimate to each right-hand side
+and take the limit of its geometric bound. As \(\diam K_j\ge D\), this
+preserves \(1/20000\) whenever \(D\ge10^{20}\), including equality.
+Replacing \(\Omega\) by \(\sqrt\lambda\,\Omega\) multiplies area by
+\(\lambda\) and both lengths by \(\sqrt\lambda\), proving
+\eqref{eq:deficit}. At energy \(\lambda_k(\Omega)\) the count is at least
+\(k\ge1\), so the argument of the positive part is positive. Rearrangement
+gives \eqref{eq:eigenvalues}, with no exceptional initial indices.
+\end{proof}
+
+\section{A quarter of the Weyl coefficient with a power saving}\label{sec:asymptotic}
+
+Return to unit energy, \(N\ge1\), and a smooth boundary of positive
+curvature. Use \(D,W\) as in Section~\ref{sec:displacement}. All implied
+constants in this section are absolute. It suffices to treat \(D\)
+larger than an absolute constant: for \(D\le D_0\), \eqref{eq:two} gives
+\(\Delta\ge0\) and \(P\le\pi D_0\) gives
+\(P\le(\pi D_0)^{1/24}P^{23/24}\). We will use contacts on almost the
+entire boundary and a synthesis bound tending to one. The argument does
+not use the numerical thresholds in \eqref{eq:wide} or the constant
+in \eqref{eq:constant}.
+
+\subsection{The phase test at \texorpdfstring{\(\pi\)}{pi}}
+
+Set \(Z=Z(V)=(\pi/2)(I-\operatorname{Re}V)+\operatorname{Im}V\) and
+\(Z_+=\max\{Z,0\}\). The phase test proved in
+Section~\ref{sec:phasetest} is
+\begin{equation*}\tag{20}\label{eq:phase}
+ 2\pi\Delta\ge\tr Z_+ .
+\end{equation*}
+Its scalar inequality is an equality both at zero and at \(\pi\).
+The advantage over the first part of \eqref{eq:two} is visible on a
+vector \(v\) for which \(Vv\) is nearly orthogonal to \(v\):
+\[
+ \ip{Z_+v}{v}\ge\ip{Zv}{v}
+ \ge\tfrac\pi2\norm{v}^2-(1+\tfrac\pi2)|\ip{Vv}{v}| .
+\]
+We estimate the two terms on the right simultaneously on a family of
+boundary packets.
+
+\subsection{The thin range}
+
+Suppose first that \(W\le D^{2/5}\). Use the rectangles of
+Section~\ref{sec:thin} with \(M=\lceil D^{1/2}\rceil\). We sharpen
+\eqref{eq:transverse} to
+\[
+ \mathcal B(h)=h/4-S(h)\ge\min\{h/4,1/5\} .
+\]
+For \(b=h/\pi<1\) the gap is \(h/4\). For \(b\ge1\) use the notation
+\(m,F\) of Section~\ref{sec:thin} and put \(r=b-m\). The integral
+on \([m,b]\) is at least \(rF(m)/2\) by concavity and \(F(b)=0\).
+Since \(F(m)^2=2r/b-r^2/b^2\le2r\), the trapezoidal estimate gives
+\[
+ \mathcal B(h)\ge\frac{1-(1-r)F(m)}{2}
+ \ge\frac{1-(1-r)\sqrt{2r}}2>\frac15 .
+\]
+Indeed \(2r(1-r)^2\) on \([0,1]\) has maximum \(8/27<(3/5)^2\) at
+\(r=1/3\).
+
+Let \(H_0=\max(g-f)\ge W/2\ge\pi/2\). The section length dominates
+the piecewise affine tent with value \(H_0\) at a maximizing point and
+zero at the two ends. Since \(h_j\ge g(x)-f(x)\) on \(I_j\), we may
+integrate the increasing minorant \(\min\{h/4,1/5\}\) on that tent.
+The two affine pieces, each rescaled to unit length, give
+\[
+ \frac{\ell}{D}\sum_{j=1}^M \mathcal B(h_j)
+ \ge\int_0^1\min\{uH_0/4,1/5\}\dd u
+ =\frac15-\frac{2}{25H_0}\ge\frac15-\frac4{25\pi}>\frac18 .
+\]
+Here the change of formula occurs at \(u=4/(5H_0)<1\). Both losses
+\(DW/(2M)\) and \(MW\) are \(O(D^{9/10})\). The body lies in a
+rectangle of sides \(D,W\), so \(P\le2D+2W\) by perimeter monotonicity.
+We conclude that
+\begin{equation*}\tag{21}\label{eq:thinpower}
+ \Delta\ge\frac D{8\pi}-O(D^{9/10})
+ \ge\frac P{16\pi}-O(D^{9/10}) .
+\end{equation*}
+
+\subsection{Almost all contacts in the wide range}\label{sec:widecontacts}
+
+Assume henceforth that \(W>D^{2/5}\), and take
+\[
+ L=D^{1/4},\qquad \delta=D^{-3/5},\qquad \epsilon=D^{-1/24} .
+\]
+Use all four tangent-angle intervals of Section~\ref{sec:contacts}.
+Rotate axes separately for each interval only to estimate its graph.
+Keep a single angular Fourier coordinate, a single point \(p\) on the
+curve and hence the same monodromy \(V\) throughout.
+
+On each graph discard abscissae within \(D^{9/10}\) of either endpoint
+of the graph interval. This may discard the entire graph. Of those
+left, discard any \(t\) with
+\(\beta(t+L)-\beta(t-L)>\delta\); the interval fits since
+\(D^{9/10}>L\). Finally discard the points within arclength \(3L\) of
+\(p\) in either direction. Call the remaining contacts good. Since
+arclength on each graph is at most \(\sqrt2\) times projected length,
+the estimate by integration of the turning measure now bounds the
+discarded length by
+\[
+ \sqrt2\bigl(8D^{9/10}+2L\delta^{-1}\cdot2\pi\bigr)+6L
+ =O(D^{9/10}+L/\delta)=O(D^{9/10}) .
+\]
+In particular the loss does not depend on how curvature is distributed.
+
+At a good contact \(q=q(t)\), take \(q_-,q_+,z_*\) as in
+Section~\ref{sec:contacts}. For \(|x-t|\le L\) the distance in projection
+to either end of the full projection interval is at least
+\(D^{9/10}-L\). The disk and interpolation argument there bounds the
+section length from below by
+\[
+ \frac W3\frac{D^{9/10}-L}{D}>2L
+\]
+for all sufficiently large \(D\), since \(2/5+9/10-1=3/10>1/4\).
+Thus all points off the open short arc are at distance at least \(L\)
+from \(q\), including \(z_*\). Each half of the short arc has length at
+most \(\sqrt2 L\), so \(p\) lies outside it. The sign decomposition by
+the normal is unchanged: from \(q\) to \(z_*\) in positive orientation
+we have \(X\ge0\), and from \(z_*\) to \(q\) we have \(X\le0\).
+Moreover the arclength interval of radius \(L\) about \(q\) is contained
+in the short arc with endpoints included, as the displacement in
+abscissa is at most the arclength. Its tangent angles differ from the
+angle at \(q\) by at most \(\delta\).
+
+\paragraph{The angular weight.}
+Fix a smooth function \(0\le\chi\le1\) on \(\R\) which is zero on
+\(({-}\infty,1]\) and one on \([2,\infty)\). In place of the cutoff in
+Section~\ref{sec:packets} use
+\[
+ a(\alpha)=\sqrt{\sin\alpha}\,\chi(\alpha/\epsilon)
+                  \chi\bigl((\pi/2-\alpha)/\epsilon\bigr),
+ \qquad 0<\alpha<\pi/2,
+\]
+extended by zero on the rest of a period and then periodically. The
+factor \(\sqrt{\sin\alpha}\) will cancel the Jacobian in the straight-line
+comparison. Since only two end intervals of length \(2\epsilon\) are
+affected by the cutoffs,
+\[
+ \mu:=\norm{a}_2^2=\frac1{2\pi}+O(\epsilon),\qquad
+ |a(\alpha)|^2\le\sin\alpha\quad(0<\alpha<\pi/2) .
+\]
+On the support both sine and cosine are at least \(\sin\epsilon\),
+which is bounded below by \(2\epsilon/\pi\) for \(\epsilon\le\pi/2\).
+Differentiation therefore gives
+\(\norm{a^{(j)}}_\infty=O(\epsilon^{-j})\) for \(0\le j\le2\): the
+first two derivatives of the square root are respectively
+\(O(\epsilon^{-1/2})\) and \(O(\epsilon^{-3/2})\), and a derivative
+of a cutoff costs \(O(\epsilon^{-1})\). The same bounds by order hold
+for products of two translated or reflected cutoffs.
+
+On the appropriate distant sides the derivative \(\phi'\) is now at
+least \(d\sin\epsilon\). At the two joins the derivative for the
+unwanted component is at most \(-d(\sin\epsilon-\delta)\), with
+\(\delta=o(\epsilon)\). Thus in \eqref{eq:ibp} we can take
+\(k=O(\epsilon^{-1})\) with \(H=d\) for scalar waves and
+\(H=d+|n|\) for the unwanted Fourier coefficients. The parenthesis
+in \eqref{eq:ibp} is \(O(\epsilon^{-4})\) for singles and products.
+Summing the squares as in \eqref{eq:goodprojection}--\eqref{eq:badprojection}
+and integrating the scalar bound as in \eqref{eq:far}, we obtain errors
+\[
+ O(\epsilon^{-4}L^{-3/2})\quad\text{for each projection},\qquad
+ O(\epsilon^{-4}L^{-1})\quad\text{for each distant transport} .
+\]
+The reflected scalar difference is still at most \(2Y\), since
+\(\norm{a}_1\le1\), so transport on the short arc costs \(O(\delta L^2)\).
+
+\paragraph{The choice at the common base point.}
+The point \(p\) need not precede the contact in its graph interval.
+Denote by \(X(p)\) its signed tangent coordinate relative to \(q\), and
+again let \(T_+,T_-\) be the two transports from \(p\) to \(z_*\).
+In the comparisons that follow let
+\(\mathcal E=\epsilon^{-4}/L+\delta L^2\). Errors for vectors are in
+the norm of \(\Hil\).
+
+If \(X(p)\le0\), take \(v_q=J_{\inc}(p)\). The positive path reaches
+\(q_-\) on the incident side, follows the comparison field
+\(J_{\inc}-J_{\out}\) on the short arc and leaves \(q_+\) on the
+outgoing side. The negative path stays on the incident side. Hence
+\[
+ T_+v_q=-J_{\out}(z_*)+O(\mathcal E),\qquad
+ T_-v_q= J_{\inc}(z_*)+O(\mathcal E) .
+\]
+If \(X(p)=0\), necessarily \(p=z_*\), since \(p\ne q\). In this case
+take the negative path to be constant and the positive one to be the
+full circuit.
+
+If \(X(p)>0\), take \(v_q=J_{\out}(p)\). The positive path goes directly
+to \(z_*\) on the outgoing side. The negative path goes to \(q_+\), uses
+\(J_{\out}-J_{\inc}\) in reverse on the short arc, and leaves \(q_-\)
+on the incident side. Thus
+\[
+ T_+v_q= J_{\out}(z_*)+O(\mathcal E),\qquad
+ T_-v_q=-J_{\inc}(z_*)+O(\mathcal E) .
+\]
+These alternatives exhaust the curve because each side of the normal
+is a connected boundary arc and \(p\) is outside the short arc.
+
+At \(p\) the selected packet loses at most \(O(\epsilon^{-4}L^{-3/2})\)
+in norm on projection. At \(z_*\) this holds for both packets, whose
+unprojected inner product is zero. Since
+\(\ip{Vv_q}{v_q}=\ip{T_+v_q}{T_-v_q}\), the two comparisons give,
+uniformly at good contacts,
+\begin{equation*}\tag{22}\label{eq:almostorthogonal}
+ \norm{v_q}^2=\mu+O(\epsilon),\qquad
+ |\ip{Vv_q}{v_q}|=O(\epsilon^{-4}/L+\delta L^2)=O(\epsilon) .
+\end{equation*}
+Indeed \(\epsilon^{-4}/L=D^{-1/12}\) and \(\delta L^2=D^{-1/10}\).
+Retain the larger in arclength of the two sets of good contacts defined
+by \(X(p)\le0\) and \(X(p)>0\), calling it \(E_1\). In case of equality
+either will do. We have
+\[
+ |E_1|\ge P/2-O(D^{9/10}) .
+\]
+The inputs on \(E_1\) are now all of the same type. This restriction is
+essential for the chord estimate below.
+
+\subsection{An upper frame bound tending to one}\label{sec:frame}
+
+Use the arclength circle \(\R/P\mathbb Z\), identifying \(E_1\) with
+its parameter set. Let \(F_s\) be the full angular input at \(p\) for
+\(q=\gamma(s)\in E_1\), so that \(v_q=\Pi F_s\). We claim
+\begin{equation*}\tag{23}\label{eq:frame}
+ \int_{E_1}|\ip{w}{v_{\gamma(s)}}|^2\dd s
+ \le (1+O(\epsilon))\norm{w}^2\qquad(w\in\Hil) .
+\end{equation*}
+As in Section~\ref{sec:bessel}, it suffices to bound the Gram operator
+of the unprojected inputs. Write \(K(s,t)=\ip{F_t}{F_s}\) for its kernel
+and \(d(s,t)\) for the shorter arclength distance. We first show that
+\begin{equation*}\tag{24}\label{eq:gramdecay}
+ |K(s,t)|\le\frac{C\epsilon^{-4}}{1+d(s,t)^2} .
+\end{equation*}
+
+\paragraph{Decay away from the diagonal.}
+For nonzero overlap of cutoffs of the same type, the two tangent angles
+have smaller circular difference less than \(\pi/2\). For distinct
+contacts take the boundary arc with this smaller \emph{turn}, which
+need not be the shorter arc in length. Choose lifts of its tangent angles
+in an interval \([\beta_0,\beta_1]\) of this length. By monotonicity
+all its tangents belong to the corresponding sector. Their integral,
+the chord oriented along this arc, has angle in the same sector. Its
+projection onto the sector bisector is at least the arclength of this
+arc divided by \(\sqrt2\). Hence the chord length is at least
+\(d(s,t)/\sqrt2\).
+
+On an incident overlap, the angular variable minus either endpoint
+angle belongs to \([\epsilon,\pi/2-\epsilon]\) with a common choice of
+lift. Subtracting the chord angle gives a value in the same interval.
+On an outgoing overlap the corresponding interval is
+\([-\pi/2+\epsilon,-\epsilon]\). Thus the absolute sine of the angle
+relative to the chord is at least \(\sin\epsilon\) in either case,
+unchanged by reversal of the chord. Apply \eqref{eq:ibp} to the product
+with \(H\) the chord length and \(k=1/\sin\epsilon\). This proves
+\eqref{eq:gramdecay} for \(d(s,t)\ge1\); for smaller distances use
+\(|K(s,t)|\le\mu\) by Cauchy--Schwarz. With no overlap the kernel is zero.
+These angular comparisons use periodic cutoffs and are independent of
+the choice of origin on either circle.
+
+\paragraph{Freezing the tangent on a window.}
+Take any cyclic arclength window \(I\) of length \(L\) meeting \(E_1\)
+and lift it to a real interval. Fix \(s_0\in I\cap E_1\) and write
+\(\tau_0=\gamma'(s_0)\), with angle \(\beta_0\). Replace \(\gamma(s)\)
+by \(\gamma(s_0)+(s-s_0)\tau_0\) and the angle by \(\beta_0\).
+Goodness at \(s_0\) controls the angle throughout this interval by
+\(\delta\) relative to \(\beta_0\). Integration of the tangent difference
+bounds the position error by \(L\delta\). If \(F_s^0\) denotes the
+frozen packet, translation of the amplitude and
+\(|e^{ix}-e^{iy}|\le|x-y|\) give
+\[
+ \norm{F_s-F_s^0}_2\le\delta\norm{a'}_2+L\delta\norm{a}_2
+ =O(\delta/\epsilon+L\delta)\qquad(s\in I\cap E_1).
+\]
+Both packet norms are at most one, so the Gram kernels differ pointwise
+by the same order. By Schur's test the restricted operators differ in
+norm by
+\[
+ O(L\delta/\epsilon+L^2\delta)
+ =O(D^{-37/120}+D^{-1/10})=O(\epsilon) .
+\]
+
+For the tangent line the kernel, up to reversal, is
+\[
+ K^0(s,t)=\int_0^{\pi/2}|a(\alpha)|^2 e^{i(s-t)\cos\alpha}
+                       \frac{\mathrm d\alpha}{2\pi} .
+\]
+In both types the tangent component of a direction is \(\cos\alpha\).
+With \(\xi=\cos\alpha\) the multiplier on the real line is supported
+on \((0,1)\) and bounded by one, since
+\[
+ m(\xi)=\frac{|a(\arccos\xi)|^2}{\sqrt{1-\xi^2}}\le1\qquad(0<\xi<1).
+\]
+Indeed, extending a function \(b\) on \(I\cap E_1\) by zero and using
+\(\widehat b(\xi)=\int_{\R}b(t)e^{-it\xi}\dd t\), the Gram form equals
+\(\int_0^1 m(\xi)|\widehat b(\xi)|^2\dd\xi/(2\pi)\), with \(-\xi\)
+in place of \(\xi\) in the transform for the reversed kernel. Plancherel
+bounds it by \(\norm{b}_2^2\). Thus the original Gram form on every
+window is bounded by \((1+C\epsilon)\norm{b}_2^2\); for a window
+disjoint from \(E_1\) the form is zero.
+
+\paragraph{Averaging the windows.}
+Let \(I_u=[u,u+L]\) on the arclength circle and \(M_u\) denote
+multiplication on \(L^2(E_1)\) by its indicator. Denote the Gram
+operator by \(\mathcal K\). The average of the restricted forms satisfies
+\[
+ \frac1L\int_0^P\ip{\mathcal K M_u b}{M_u b}\dd u
+ \le\frac{1+C\epsilon}{L}\int_0^P\norm{M_u b}_2^2\dd u
+ =(1+C\epsilon)\norm{b}_2^2 ,
+\]
+since the starts covering any one point have measure \(L\). For a pair
+of points the set of starts covering both has measure \((L-d(s,t))_+\):
+the two intervals of starts have length \(L<P/2\), so only the shorter
+separation can contribute to their intersection. Fubini therefore
+identifies the averaged kernel as \(K(s,t)(1-d(s,t)/L)_+\).
+
+By \eqref{eq:gramdecay} and Schur's test, the norm of the difference
+from the full Gram operator is bounded by
+\[
+ \begin{aligned}
+ 2C\epsilon^{-4}\int_0^\infty\frac{\min\{1,x/L\}}{1+x^2}\dd x
+ &\le 2C\epsilon^{-4}\left(\frac{\log(1+L^2)}{2L}+\frac1L\right)\\
+ &=O(\epsilon^{-4}\log(2L)/L)=O(\epsilon).
+ \end{aligned}
+\]
+The factor two counts both directions around the circle. The logarithm
+is absorbed by the strict inequality between the exponents, since
+\[
+ \epsilon^{-4}\frac{\log(2L)}{L}
+ =D^{-1/12}\log(2D^{1/4})=O(D^{-1/24}) .
+\]
+Thus \(\norm{\mathcal K}\le1+C'\epsilon\). Projecting the synthesis
+operator and taking its adjoint proves \eqref{eq:frame}.
+
+\subsection{The boundary coefficient}
+
+\begin{proof}[Proof of Theorem~\ref{thm:quarter}]
+In the wide range, apply \eqref{eq:frame} to \(Z_+^{1/2}e_j\) and sum
+over the basis. The trace is finite by \eqref{eq:phase}. Parseval and
+monotone convergence, followed by \(Z_+\ge Z\) and
+\eqref{eq:almostorthogonal}, yield
+\[
+ \begin{aligned}
+ (1+C\epsilon)\tr Z_+
+ &\ge\int_{E_1}\ip{Z_+v_q}{v_q}\dd s
+ \ge\int_{E_1}\ip{Zv_q}{v_q}\dd s\\
+ &\ge |E_1|\bigl((\pi/2)\mu-O(\epsilon)\bigr)\\
+ &\ge P/8-O(D^{23/24}) .
+ \end{aligned}
+\]
+Indeed \((\pi/2)\mu=1/4+O(\epsilon)\), at least
+\(P/2-O(D^{9/10})\) of the arclength was retained, and
+\(P\epsilon=O(D^{23/24})\). Dividing by \(1+C\epsilon\) incurs at most
+another error of this order. In combination with \eqref{eq:phase}
+this gives \(\Delta\ge P/(16\pi)-O(D^{23/24})\). The thin range follows
+from \eqref{eq:thinpower}, since \(9/10<23/24\). Including the bounded
+range treated at the start of the section and using \(2D\le P\) gives
+\[
+ \Delta\ge\frac{P}{16\pi}-C P^{23/24}\qquad(N\ge1)
+\]
+with an absolute constant. For \(N=0\) use the positive part. The
+resulting upper bound is continuous in area and perimeter, so the outer
+approximation of Section~\ref{sec:approximation} applies unchanged to
+the closed count. Dilation by \(\sqrt\lambda\) replaces \(P\) by \(R\)
+and proves \eqref{eq:quarter}.
+\end{proof}
+
+\begin{remark}
+The accompanying script \nolinkurl{verify/audit_constants.py} checks
+the elementary numerical inequalities and exponent comparisons by
+exact rational arithmetic, using \(3<\pi<22/7\). The proof is purely
+analytic and does not depend on this check.
+\end{remark}
+
+\paragraph{Author contributions and use of AI.}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{FLPS}
+
+\bibitem[B]{Baur}
+Matthias Baur,
+\emph{Exact Weyl formula for rectifiable Jordan domains},
+\href{https://arxiv.org/abs/2612.01944v2}{\texttt{arXiv:2612.01944v2}} (2026).
+
+\bibitem[Be]{Berezin}
+F.~A. Berezin,
+\emph{Convex operator functions},
+Math. USSR-Sb. \textbf{17} (1972), 269--277.
+
+\bibitem[Fa]{Fan}
+K.~Fan,
+\emph{On a theorem of Weyl concerning eigenvalues of linear transformations. I},
+Proc. Natl. Acad. Sci. USA \textbf{35} (1949), 652--655.
+
+\bibitem[FLPS]{FLPS}
+N.~Filonov, M.~Levitin, I.~Polterovich and D.~A. Sher,
+\emph{P\'olya's conjecture for Euclidean balls},
+Invent. Math. \textbf{234} (2023), 129--169.
+
+\bibitem[FL1]{FLasymptotics}
+R.~L. Frank and S.~Larson,
+\emph{Riesz means asymptotics for Dirichlet and Neumann Laplacians on
+Lipschitz domains}, Invent. Math. \textbf{241} (2025), 999--1079.
+
+\bibitem[FL2]{FLconvex}
+R.~L. Frank and S.~Larson,
+\emph{Semiclassical inequalities for Dirichlet and Neumann Laplacians
+on convex domains}, Comm. Pure Appl. Math. \textbf{79} (2026), 762--822.
+
+\bibitem[LY]{LiYau}
+P.~Li and S.-T. Yau,
+\emph{On the Schr\"odinger equation and the eigenvalue problem},
+Comm. Math. Phys. \textbf{88} (1983), 309--318.
+
+\bibitem[P1]{Polya54}
+G.~P\'olya,
+\emph{Mathematics and Plausible Reasoning}, Vols.~I--II,
+Princeton University Press, Princeton, NJ, 1954.
+
+\bibitem[P2]{Polya61}
+G.~P\'olya,
+\emph{On the eigenvalues of vibrating membranes},
+Proc. London Math. Soc. (3) \textbf{11} (1961), 419--433.
+
+\bibitem[R]{Rellich}
+F.~Rellich,
+\emph{St\"orungstheorie der Spektralzerlegung. I.~Mitteilung},
+Math. Ann. \textbf{113} (1937), 600--619.
+
+\bibitem[SF]{SF}
+Yu.~G. Safarov and N.~D. Filonov,
+\emph{Asymptotic estimates of the difference between the Dirichlet and
+Neumann counting functions}, Funct. Anal. Appl. \textbf{44} (2010), 286--294.
+
+\bibitem[S]{Speciel}
+R.~Speciel,
+\emph{A short proof of the strict P\'olya inequality on simply connected
+planar domains},
+\href{https://hexagonmath.org/2612.01172v1}{\texttt{Hexagon:2612.01172v1}} (2026).
+
+\bibitem[TW]{TW}
+Quanyu Tang and Zuoqin Wang,
+\emph{Strict Dirichlet P\'olya Inequality for Simply Connected Planar Domains},
+\href{https://arxiv.org/abs/2610.13139}{\texttt{arXiv:2610.13139}} (2026).
+
+\bibitem[W]{Weck}
+N.~Weck,
+\emph{Approximation by Herglotz wave functions},
+Math. Methods Appl. Sci. \textbf{27} (2004), 155--162.
+
+\end{thebibliography}
+\end{document}
