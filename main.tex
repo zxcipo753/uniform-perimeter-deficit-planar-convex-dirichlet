@@ -42,7 +42,7 @@ the Weyl area term and the number of Dirichlet eigenvalues not exceeding
 \(\lambda\) is at least \(c|\partial\Omega|\sqrt\lambda\) as soon as the
 count is nonzero. We give an explicit absolute constant \(c>0\).
 Writing \(R=|\partial\Omega|\sqrt\lambda\), we also bound the difference
-from below by \(R/(16\pi)-O(R^{23/24})\) in the same range, uniformly
+from below by \(R/(16\pi)-O(R^{19/20})\) in the same range, uniformly
 even for degenerating shapes. The coefficient is one quarter of the
 Dirichlet boundary coefficient in Weyl's law. We use the unitary
 boundary transport of Tang and Wang. Pairs of Herglotz waves reflected
@@ -100,7 +100,7 @@ and \(\lambda\) as in Theorem~\ref{thm:all}, with
 \begin{equation*}\tag{1a}\label{eq:quarter}
  N_D(\Omega,\lambda)\le
  \left(\frac{|\Omega|\lambda}{4\pi}
-       -\frac{|\partial\Omega|\sqrt\lambda}{16\pi}+C R^{23/24}\right)_+ .
+       -\frac{|\partial\Omega|\sqrt\lambda}{16\pi}+C R^{19/20}\right)_+ .
 \end{equation*}
 \end{theorem}
 
@@ -154,28 +154,58 @@ area. It does not contradict an asymptotic for a fixed domain.
 
 P\'olya posed the eigenvalue problem in 1954 \cite{Polya54} and proved
 the Dirichlet inequality for tiling domains in 1961 \cite{Polya61}.
-Filonov, Levitin, Polterovich and Sher \cite{FLPS} established the
-Dirichlet inequality for the disk, for arbitrary planar sectors and
-for Euclidean balls in every dimension. The inequalities of Berezin
-\cite{Berezin} and Li and Yau \cite{LiYau} give sharp semiclassical bounds
-for first Riesz means and sums of eigenvalues. For two-term estimates
-for positive-order Riesz means and the role of convexity in semiclassical
-inequalities, see Frank and Larson \cite{FLasymptotics,FLconvex}.
-Here the object is the unsmoothed counting function itself.
+Uniform perimeter corrections are known for several structured classes.
+Jiang and Lin \cite[Theorem~1.10 and Corollary~1.12]{JL} refined the
+inequality for strip-tiling domains and showed that for a triangle of
+longest side \(a\), one can subtract \(a\sqrt{\lambda_k}/(12\pi)\) from
+\(A\lambda_k/(4\pi)\) in the upper bound on \(k\). Since \(a\ge P/3\)
+and \((At^2/(4\pi)-cPt)_+\) is nondecreasing for \(t\ge0\), this gives
+\eqref{eq:deficit} with \(c=1/(36\pi)\) for all triangles.
+For a rectangle of sides \(a\ge b\), apply the lattice-point estimate of
+Laugesen and Liu \cite[Proposition~10]{LL} to the quadrant ellipse with
+horizontal and vertical intercepts \(b\sqrt\lambda/\pi\) and
+\(a\sqrt\lambda/\pi\). When the count is positive the first intercept
+exceeds one, and the deficit is at least
+\((1-\sqrt3/2)a\sqrt\lambda/(2\pi)\), with \(a\ge P/4\).
 
-Quanyu Tang and Zuoqin Wang \cite[Theorem~1.2]{TW} obtained the strict
-Dirichlet P\'olya inequality on every bounded simply connected planar domain.
-In particular, the qualitative inequality \(A\lambda_k>4\pi k\) for all
-\(k\) in our setting already follows from their result. For a fixed
-smooth simply connected domain, they also deduce a subtraction of
-\(C(\Omega)\sqrt\lambda\) at all scales, with a positive part, by combining
-strictness with estimates of Safarov and Filonov \cite{SF}; see
-\cite[Remark~1.4]{TW}. Theorem~\ref{thm:all} permits the choice
-\(C(\Omega)=cP\) with the same \(c>0\) for every convex domain, including
-nonsmooth ones.
+Filonov, Levitin, Polterovich and Sher proved the Dirichlet inequality
+for Euclidean balls and planar sectors \cite{FLPS} and for annuli
+\cite{FLPSannuli}. For the disk they obtained a two-term bound valid
+at every energy \cite[Theorem~1.5]{FLPSannuli}. Guo, Miao, Wang and
+Zhan \cite[Theorem~1.7]{GMWZ} sharpened its floor-function correction.
+For annular sectors, Dai and Sun \cite{DS} give corrections at every
+index, uniform in the aperture for fixed radii.
 
-The unitary boundary transport, the area identity for its phase velocity and the
-partial-trace argument used here are due to Tang and Wang. Matthias Baur
+For a fixed smooth planar domain, the estimates of Safarov and Filonov
+\cite[Theorem~1.4 and proof of Theorem~2.1]{SF} give
+\[
+ N_D(\Omega,\lambda)\le \frac{A\lambda}{4\pi}-\frac{R}{8\pi}
+   +o_\Omega(R)\qquad(\lambda\to\infty).
+\]
+Quanyu Tang and Zuoqin Wang \cite[Theorem~1.2 and Remark~1.4]{TW}
+proved the strict Dirichlet P\'olya inequality on every bounded simply
+connected planar domain. For each smooth such domain they combined
+strictness with this estimate to subtract \(C(\Omega)\sqrt\lambda\)
+inside the positive part at all scales. Theorem~\ref{thm:all} allows
+\(C(\Omega)=cP\) with a single \(c>0\) for all convex domains. The
+fixed-domain half-Weyl coefficient \(1/(8\pi)\) is twice our \(1/(16\pi)\).
+The gain in Theorem~\ref{thm:quarter} is uniformity in the shape together
+with a power-saving remainder, not a larger fixed-domain coefficient.
+
+For smoothed counts, Berezin \cite{Berezin} and Li and Yau \cite{LiYau}
+give sharp semiclassical bounds for first Riesz means and eigenvalue
+sums. For \(\gamma>0\), Frank and Larson \cite[Theorem~4.5]{FLconvex}
+characterize when the Dirichlet Riesz mean admits a uniform perimeter
+correction inside the positive part on convex domains; see also
+\cite{FLasymptotics} for two-term asymptotics. The excluded endpoint
+\(\gamma=0\) is the unsmoothed counting function treated in
+Theorems~\ref{thm:all} and~\ref{thm:quarter}, uniformly over all bounded
+planar convex domains, including nonsmooth and degenerating ones.
+
+The unitary boundary transport, the area identity for its phase velocity
+and the partial-trace argument are due to Tang and Wang. They already
+compress the positive generator and estimate the resulting phases in
+finite dimensions \cite[proof of Lemma~6.2]{TW}. Matthias Baur
 \cite[Theorem~1.1]{Baur} gave an exact formula on rectifiable Jordan domains:
 \(2\pi\) times the deficit is the sum of the arguments in \((0,2\pi)\)
 of the nontrivial eigenvalues of the adjoint monodromy. We use Baur's
@@ -187,11 +217,11 @@ We need only lower bounds on the phase sum. Sections~\ref{sec:transport}
 and~\ref{sec:phases} give a self-contained derivation of the unitary
 transport, the Herglotz spectral input and the finite-dimensional phase
 estimates yielding \eqref{eq:two} and \eqref{eq:phase} for smooth strictly
-convex domains. In particular, neither theorem requires a result from
-an unrefereed preprint. We compress the positive generator, not the
-boundary equation. Sampling the resulting phases in carefully ordered
-arcs avoids assigning branches to the infinite-dimensional spectrum
-at its accumulation point.
+convex domains. Neither proof depends on a result from a preprint.
+Our simplification is to choose separated
+spectral arcs in reverse order of the Dirichlet thresholds and then
+bound the residual angles directly after subtracting the counted turns.
+This avoids infinite-dimensional spectral flow at the accumulation point.
 
 The quantitative problem is to detect a total phase of order \(P\) at
 unit energy. We center two angular packets at a boundary point and
@@ -397,10 +427,11 @@ on the connected complement of \(\overline B\). Here analyticity follows
 also by observing that \(e^s w(x)\) is harmonic in \((x,s)\) there.
 
 Choose \(\zeta\in C_c^\infty(r_0\Omega)\) equal to one near
-\(\overline B\). In the distributional pairing,
+\(\overline B\). Using the bilinear distributional pairing, with no
+complex conjugation, we obtain
 \[
- \int_B f u\dd x=\ip{(-\Delta_x-1)w}{\zeta u}
- =\ip{w}{(-\Delta_x-1)(\zeta u)}=0,
+ \int_B f u\dd x=\bigl((-\Delta_x-1)w,\zeta u\bigr)_{\mathcal D',\mathcal D}
+ =\bigl(w,(-\Delta_x-1)(\zeta u)\bigr)_{\mathcal D',\mathcal D}=0,
 \]
 since \(\supp w\subset\overline B\). Duality proves the \(L^2(B)\)
 approximation. For the difference \(v\) of two solutions, the harmonic
@@ -526,10 +557,15 @@ norm. The two basic bounds are
  2\pi\Delta\ge\int_0^1\bigl(\tr G(r)-K_N(G(r))\bigr)\dd r .}
 \end{equation*}
 The first would also follow from Baur's formula \cite{Baur} and
-\(1-\cos x\le x\) for \(x\ge0\). The second uses the partial trace
-principle of Tang and Wang \cite{TW}. We prove both, and the sharper
-phase test \eqref{eq:phase}, by tracking only finitely many eigenvalues
-at a time.
+\(1-\cos x\le x\) for \(x\ge0\). The second uses the partial-trace
+principle of Tang and Wang \cite[proof of Lemma~6.2, Steps~2--3]{TW}.
+We follow them in compressing the positive generator, rather than the
+boundary equation, and estimating the finite-dimensional eigenphases.
+For our one-sided bounds it suffices to choose separated arcs in reverse
+order so that no turn can be counted twice. A direct inequality for each
+residual angle then gives the displacement bound and, with a different
+scalar test, \eqref{eq:phase}, without passing to infinite-dimensional
+spectral flow.
 
 \subsection{Compression of the generator}
 
@@ -999,7 +1035,17 @@ For \(h>0\) put
  S(h)=\sum_{j\ge1}\sqrt{\bigl(1-(\pi j/h)^2\bigr)_+},\qquad
  \mathcal B(h)=h/4-S(h) .
 \]
-We have
+For thin planar networks, Kefeng Liu and Liangdi Zhang
+\cite[Lemma~3.2]{LZ} prove the stronger quarter-circle estimate
+\[
+ b\mathcal B(h)=\frac{\pi b^2}{4}
+ -\sum_{j=1}^{\lfloor b\rfloor}\sqrt{b^2-j^2}>\frac b3,
+ \qquad b=h/\pi\ge1 .
+\]
+Thus \(\mathcal B(h)>1/3\) for \(h\ge\pi\), including integer radii
+\(b\). For the underlying concavity argument see also Jiang and Lin
+\cite[Lemma~2.1]{JL}. We give a short proof of the weaker bounds needed
+here, including heights below the first transverse threshold:
 \begin{equation*}\tag{17}\label{eq:transverse}
  h/4-S(h)\ge0,\qquad h/4-S(h)\ge1/16\quad(h\ge\pi/8) .
 \end{equation*}
@@ -1016,6 +1062,13 @@ since \(m/b\ge1/2\). The argument includes integral \(b\), in which case
 the last summand of \(S(h)\) is zero.
 
 \subsection{Mixed boundary conditions on enclosing rectangles}
+
+Liu and Zhang \cite[Lemma~4.1]{LZ} use the same inclusive rectangle
+count with Dirichlet conditions on the longitudinal sides and Neumann
+conditions at the ends. The new geometric step here is to enclose slices
+of an arbitrary convex body in rectangles of varying heights. A uniform
+bound on their total excess area lets us use this bracketing in the thin
+range and reserve the boundary transport argument for the wide range.
 
 Write \(f\le0\le g\) for the lower and upper boundary graphs over the
 diameter. Both vanish at the endpoints. The section length \(g-f\) is
@@ -1219,7 +1272,7 @@ curvature. Use \(D,W\) as in Section~\ref{sec:displacement}. All implied
 constants in this section are absolute. It suffices to treat \(D\)
 larger than an absolute constant: for \(D\le D_0\), \eqref{eq:two} gives
 \(\Delta\ge0\) and \(P\le\pi D_0\) gives
-\(P\le(\pi D_0)^{1/24}P^{23/24}\). We will use contacts on almost the
+\(P\le(\pi D_0)^{1/20}P^{19/20}\). We will use contacts on almost the
 entire boundary and a synthesis bound tending to one. The argument does
 not use the numerical thresholds in \eqref{eq:wide} or the constant
 in \eqref{eq:constant}.
@@ -1244,9 +1297,12 @@ boundary packets.
 
 \subsection{The thin range}
 
-Suppose first that \(W\le D^{2/5}\). Use the rectangles of
-Section~\ref{sec:thin} with \(M=\lceil D^{1/2}\rceil\). We sharpen
-\eqref{eq:transverse} to
+Suppose first that \(W\le D^{2/5}\). Use the variable-height rectangles
+of Section~\ref{sec:thin} with \(M=\lceil D^{1/2}\rceil\). For the mixed
+rectangle count and the stronger gap \(\mathcal B(h)>1/3\) when
+\(h\ge\pi\), see Liu and Zhang \cite[Lemmas~3.2 and~4.1]{LZ}. We need
+only the following refinement of \eqref{eq:transverse}, which follows
+directly from the same trapezoidal estimate:
 \[
  \mathcal B(h)=h/4-S(h)\ge\min\{h/4,1/5\} .
 \]
@@ -1272,7 +1328,7 @@ The two affine pieces, each rescaled to unit length, give
  =\frac15-\frac{2}{25H_0}\ge\frac15-\frac4{25\pi}>\frac18 .
 \]
 Here the change of formula occurs at \(u=4/(5H_0)<1\). Both losses
-\(DW/(2M)\) and \(MW\) are \(O(D^{9/10})\). The body lies in a
+\(DW/(2M)\) and \(MW\) are \(O(D^{1/2}W)=O(D^{9/10})\). The body lies in a
 rectangle of sides \(D,W\), so \(P\le2D+2W\) by perimeter monotonicity.
 We conclude that
 \begin{equation*}\tag{21}\label{eq:thinpower}
@@ -1284,12 +1340,18 @@ We conclude that
 
 Assume henceforth that \(W>D^{2/5}\), and take
 \[
- L=D^{1/4},\qquad \delta=D^{-3/5},\qquad \epsilon=D^{-1/24} .
+ L=D^{4/15},\qquad \delta=D^{-3/5},\qquad \epsilon=D^{-1/20} .
 \]
-Use all four tangent-angle intervals of Section~\ref{sec:contacts}.
-Rotate axes separately for each interval only to estimate its graph.
-Keep a single angular Fourier coordinate, a single point \(p\) on the
-curve and hence the same monodromy \(V\) throughout.
+Fix \(p\in\partial\Omega\) and use all four tangent-angle intervals of
+Section~\ref{sec:contacts}.
+
+\begin{remark}[One common frame]
+The four rotated graph coordinate systems serve only for geometric
+estimates. The angular Fourier space and its coordinate \(\theta\), the
+positive orientation of transport in the plane and the base point \(p\)
+are fixed globally. Thus all packets test the same monodromy \(V\), even
+when their contacts lie on different graphs.
+\end{remark}
 
 On each graph discard abscissae within \(D^{9/10}\) of either endpoint
 of the graph interval. This may discard the entire graph. Of those
@@ -1304,7 +1366,8 @@ discarded length by
  \sqrt2\bigl(8D^{9/10}+2L\delta^{-1}\cdot2\pi\bigr)+6L
  =O(D^{9/10}+L/\delta)=O(D^{9/10}) .
 \]
-In particular the loss does not depend on how curvature is distributed.
+Indeed \(L/\delta=D^{13/15}\) and \(13/15<9/10\). Thus the discarded
+length is \(o(D^{19/20})\), independently of the distribution of curvature.
 
 At a good contact \(q=q(t)\), take \(q_-,q_+,z_*\) as in
 Section~\ref{sec:contacts}. For \(|x-t|\le L\) the distance in projection
@@ -1312,9 +1375,10 @@ to either end of the full projection interval is at least
 \(D^{9/10}-L\). The disk and interpolation argument there bounds the
 section length from below by
 \[
- \frac W3\frac{D^{9/10}-L}{D}>2L
+ \frac W3\frac{D^{9/10}-L}{D}
+ \ge \frac W6 D^{-1/10}>\frac16 D^{3/10}>2L
 \]
-for all sufficiently large \(D\), since \(2/5+9/10-1=3/10>1/4\).
+for all sufficiently large \(D\), since \(3/10-4/15=1/30>0\).
 Thus all points off the open short arc are at distance at least \(L\)
 from \(q\), including \(z_*\). Each half of the short arc has length at
 most \(\sqrt2 L\), so \(p\) lies outside it. The sign decomposition by
@@ -1354,7 +1418,7 @@ for products of two translated or reflected cutoffs.
 On the appropriate distant sides the derivative \(\phi'\) is now at
 least \(d\sin\epsilon\). At the two joins the derivative for the
 unwanted component is at most \(-d(\sin\epsilon-\delta)\), with
-\(\delta=o(\epsilon)\). Thus in \eqref{eq:ibp} we can take
+\(\delta/\epsilon=D^{-11/20}=o(1)\). Thus in \eqref{eq:ibp} we can take
 \(k=O(\epsilon^{-1})\) with \(H=d\) for scalar waves and
 \(H=d+|n|\) for the unwanted Fourier coefficients. The parenthesis
 in \eqref{eq:ibp} is \(O(\epsilon^{-4})\) for singles and products.
@@ -1407,7 +1471,13 @@ uniformly at good contacts,
  \norm{v_q}^2=\mu+O(\epsilon),\qquad
  |\ip{Vv_q}{v_q}|=O(\epsilon^{-4}/L+\delta L^2)=O(\epsilon) .
 \end{equation*}
-Indeed \(\epsilon^{-4}/L=D^{-1/12}\) and \(\delta L^2=D^{-1/10}\).
+Indeed the projection, distant-arc and short-arc factors satisfy
+\[
+ \epsilon^{-4}L^{-3/2}=D^{-1/5},\qquad
+ \epsilon^{-4}/L=D^{-1/15},\qquad \delta L^2=D^{-1/15} .
+\]
+All three are \(o(\epsilon)\).
+
 Retain the larger in arclength of the two sets of good contacts defined
 by \(X(p)\le0\) and \(X(p)>0\), calling it \(E_1\). In case of equality
 either will do. We have
@@ -1477,7 +1547,7 @@ by the same order. By Schur's test the restricted operators differ in
 norm by
 \[
  O(L\delta/\epsilon+L^2\delta)
- =O(D^{-37/120}+D^{-1/10})=O(\epsilon) .
+ =O(D^{-17/60}+D^{-1/15})=O(\epsilon) .
 \]
 
 For the tangent line the kernel, up to reversal, is
@@ -1523,11 +1593,11 @@ from the full Gram operator is bounded by
  &=O(\epsilon^{-4}\log(2L)/L)=O(\epsilon).
  \end{aligned}
 \]
-The factor two counts both directions around the circle. The logarithm
-is absorbed by the strict inequality between the exponents, since
+The factor two counts both directions around the circle. Since
+\(1/15-1/20=1/60\), the logarithm is absorbed:
 \[
  \epsilon^{-4}\frac{\log(2L)}{L}
- =D^{-1/12}\log(2D^{1/4})=O(D^{-1/24}) .
+ =D^{-1/15}\log(2D^{4/15})=O(D^{-1/20}) .
 \]
 Thus \(\norm{\mathcal K}\le1+C'\epsilon\). Projecting the synthesis
 operator and taking its adjoint proves \eqref{eq:frame}.
@@ -1545,18 +1615,18 @@ monotone convergence, followed by \(Z_+\ge Z\) and
  &\ge\int_{E_1}\ip{Z_+v_q}{v_q}\dd s
  \ge\int_{E_1}\ip{Zv_q}{v_q}\dd s\\
  &\ge |E_1|\bigl((\pi/2)\mu-O(\epsilon)\bigr)\\
- &\ge P/8-O(D^{23/24}) .
+ &\ge P/8-O(D^{19/20}) .
  \end{aligned}
 \]
 Indeed \((\pi/2)\mu=1/4+O(\epsilon)\), at least
 \(P/2-O(D^{9/10})\) of the arclength was retained, and
-\(P\epsilon=O(D^{23/24})\). Dividing by \(1+C\epsilon\) incurs at most
+\(P\epsilon=O(D^{19/20})\). Dividing by \(1+C\epsilon\) incurs at most
 another error of this order. In combination with \eqref{eq:phase}
-this gives \(\Delta\ge P/(16\pi)-O(D^{23/24})\). The thin range follows
-from \eqref{eq:thinpower}, since \(9/10<23/24\). Including the bounded
+this gives \(\Delta\ge P/(16\pi)-O(D^{19/20})\). The thin range follows
+from \eqref{eq:thinpower}, since \(9/10<19/20\). Including the bounded
 range treated at the start of the section and using \(2D\le P\) gives
 \[
- \Delta\ge\frac{P}{16\pi}-C P^{23/24}\qquad(N\ge1)
+ \Delta\ge\frac{P}{16\pi}-C P^{19/20}\qquad(N\ge1)
 \]
 with an absolute constant. For \(N=0\) use the positive part. The
 resulting upper bound is continuous in area and perimeter, so the outer
@@ -1566,16 +1636,17 @@ and proves \eqref{eq:quarter}.
 \end{proof}
 
 \begin{remark}
-The accompanying script \nolinkurl{verify/audit_constants.py} checks
-the elementary numerical inequalities and exponent comparisons by
-exact rational arithmetic, using \(3<\pi<22/7\). The proof is purely
-analytic and does not depend on this check.
+The script \nolinkurl{verify/audit_constants.py} checks the numerical
+bounds and the powers of \(D\), including the strict margin for the
+logarithm, by rational arithmetic with \(3<\pi<22/7\). It does not check
+the analytic estimates; the proof is independent of the script.
 \end{remark}
 
 \paragraph{Author contributions and use of AI.}
 Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
 
-\begin{thebibliography}{FLPS}
+\begin{thebibliography}{FLPS2}
+\raggedright
 
 \bibitem[B]{Baur}
 Matthias Baur,
@@ -1587,15 +1658,26 @@ F.~A. Berezin,
 \emph{Convex operator functions},
 Math. USSR-Sb. \textbf{17} (1972), 269--277.
 
+\bibitem[DS]{DS}
+G.~Dai and Y.~Sun,
+\emph{Quantitative P\'olya inequalities for annular sectors},
+\href{https://arxiv.org/abs/2610.19461}{\texttt{arXiv:2610.19461}} (2026).
+
 \bibitem[Fa]{Fan}
 K.~Fan,
 \emph{On a theorem of Weyl concerning eigenvalues of linear transformations. I},
 Proc. Natl. Acad. Sci. USA \textbf{35} (1949), 652--655.
 
-\bibitem[FLPS]{FLPS}
+\bibitem[FLPS1]{FLPS}
 N.~Filonov, M.~Levitin, I.~Polterovich and D.~A. Sher,
 \emph{P\'olya's conjecture for Euclidean balls},
 Invent. Math. \textbf{234} (2023), 129--169.
+
+\bibitem[FLPS2]{FLPSannuli}
+N.~Filonov, M.~Levitin, I.~Polterovich and D.~A. Sher,
+\emph{P\'olya's conjecture for Dirichlet eigenvalues of annuli},
+J. Lond. Math. Soc. \textbf{113} (2026), e70425,
+\href{https://doi.org/10.1112/jlms.70425}{\texttt{doi:10.1112/jlms.70425}}.
 
 \bibitem[FL1]{FLasymptotics}
 R.~L. Frank and S.~Larson,
@@ -1605,12 +1687,38 @@ Lipschitz domains}, Invent. Math. \textbf{241} (2025), 999--1079.
 \bibitem[FL2]{FLconvex}
 R.~L. Frank and S.~Larson,
 \emph{Semiclassical inequalities for Dirichlet and Neumann Laplacians
-on convex domains}, Comm. Pure Appl. Math. \textbf{79} (2026), 762--822.
+on convex domains}, Comm. Pure Appl. Math. \textbf{79} (2026), 762--822,
+\href{https://arxiv.org/abs/2410.04769}{\texttt{arXiv:2410.04769}}.
+
+\bibitem[GMWZ]{GMWZ}
+J.~Guo, C.~Miao, W.~Wang and G.~Zhan,
+\emph{Improvement of P\'olya's conjecture for balls and cylinders},
+Sci. China Math. (2026),
+\href{https://doi.org/10.1007/s11425-026-2637-2}{\texttt{doi:10.1007/s11425-026-2637-2}},
+\href{https://arxiv.org/abs/2511.17050}{\texttt{arXiv:2511.17050}}.
+
+\bibitem[JL]{JL}
+R.~Jiang and F.~Lin,
+\emph{P\'olya's conjecture up to \(\epsilon\)-loss and quantitative estimates
+for the remainder of Weyl's law}, Comm. Pure Appl. Math. (2026), e70058,
+\href{https://doi.org/10.1002/cpa.70058}{\texttt{doi:10.1002/cpa.70058}}.
+
+\bibitem[LL]{LL}
+R.~S. Laugesen and S.~Liu,
+\emph{Optimal stretching for lattice points and eigenvalues},
+Ark. Mat. \textbf{56} (2018), 111--145,
+\href{https://arxiv.org/abs/1609.06172}{\texttt{arXiv:1609.06172}}.
 
 \bibitem[LY]{LiYau}
 P.~Li and S.-T. Yau,
 \emph{On the Schr\"odinger equation and the eigenvalue problem},
 Comm. Math. Phys. \textbf{88} (1983), 309--318.
+
+\bibitem[LZ]{LZ}
+Kefeng Liu and Liangdi Zhang,
+\emph{P\'olya inequalities on thin planar networks},
+\href{https://arxiv.org/abs/2611.19186v1}{\texttt{arXiv:2611.19186v1}}
+(November 2026).
 
 \bibitem[P1]{Polya54}
 G.~P\'olya,

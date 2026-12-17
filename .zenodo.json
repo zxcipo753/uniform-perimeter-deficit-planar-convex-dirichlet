@@ -1,28 +1,19 @@
 {
   "title": "A Uniform Perimeter Deficit for the Dirichlet Counting Function on Planar Convex Domains",
-  "description": "We prove a shape-uniform, scale-uniform quantitative perimeter deficit for the Dirichlet Laplacian eigenvalue counting function on every bounded planar convex domain, without smoothness, curvature, or aspect-ratio assumptions: there exists an explicit universal constant c > 0 such that N_D(Omega, lambda) <= (|Omega| lambda / (4 pi) - c |partial Omega| sqrt(lambda))_+ for all lambda > 0, and hence |Omega| lambda_k(Omega) >= 4 pi k + 4 pi c |partial Omega| sqrt(lambda_k(Omega)) for all k >= 1. In the high-frequency regime R = |partial Omega| sqrt(lambda), we further obtain the shape-independent bound N_D(Omega, lambda) <= (|Omega| lambda / (4 pi) - R / (16 pi) + O(R^{23/24}))_+, capturing one quarter of the sharp Weyl boundary coefficient uniformly across all planar convex domains.",
+  "creators": [
+    {"name": "Wu, Peiwei"},
+    {"name": "Peng, Qian"}
+  ],
+  "version": "1.1.0",
+  "publication_date": "2026-12-17",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-17",
-  "version": "1.0.0",
-  "access_right": "open",
-  "license": "MIT",
-  "creators": [
-    {
-      "name": "Wu, Peiwei",
-      "orcid": "0009-0008-3096-1669"
-    },
-    {
-      "name": "Peng, Qian",
-      "orcid": "0009-0009-2486-2485"
-    }
-  ],
+  "description": "For every nonempty bounded open convex set \\(\\Omega\\subset\\mathbb R^2\\) and every \\(\\lambda>0\\), let \\(N_D(\\Omega,\\lambda)\\) count the Dirichlet eigenvalues not exceeding \\(\\lambda\\), with multiplicity. Write \\(R=|\\partial\\Omega|\\sqrt{\\lambda}\\). Whenever the count is positive, the deficit \\(|\\Omega|\\lambda/(4\\pi)-N_D(\\Omega,\\lambda)\\) is at least \\(cR\\) for an explicit absolute constant \\(c>0\\). It is also bounded below by \\(R/(16\\pi)-O(R^{19/20})\\), uniformly over all such domains, including degenerating shapes. The proof combines reflected Herglotz waves and a boundary transport estimate with mixed-boundary bracketing on variable-height rectangles.",
   "keywords": [
     "Dirichlet Laplacian",
-    "Polya conjecture",
-    "Weyl law",
+    "Pólya's conjecture",
+    "Weyl's law",
     "convex domains",
-    "spectral geometry",
-    "boundary transport"
+    "eigenvalue counting function"
   ]
 }

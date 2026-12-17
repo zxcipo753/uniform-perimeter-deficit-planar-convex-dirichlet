@@ -1,15 +1,25 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite it as below."
+message: "Please cite the manuscript by Peiwei Wu and Qian Peng."
 title: "A Uniform Perimeter Deficit for the Dirichlet Counting Function on Planar Convex Domains"
-version: "1.0.0"
-date-released: "2026-12-17"
-license: "MIT"
-repository-code: "https://github.com/zxcipo753/uniform-perimeter-deficit-planar-convex-dirichlet"
 authors:
-  - family-names: "Wu"
-    given-names: "Peiwei"
-    orcid: "https://orcid.org/0009-0008-3096-1669"
-  - family-names: "Peng"
-    given-names: "Qian"
-    orcid: "https://orcid.org/0009-0009-2486-2485"
-    email: "qianpeng@student.unimelb.edu.au"
+  - family-names: Wu
+    given-names: Peiwei
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+contact:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+version: 1.1.0
+date-released: "2026-12-17"
+preferred-citation:
+  type: unpublished
+  title: "A Uniform Perimeter Deficit for the Dirichlet Counting Function on Planar Convex Domains"
+  authors:
+    - family-names: Wu
+      given-names: Peiwei
+    - family-names: Peng
+      given-names: Qian
+  year: 2026
+  version: 1.1.0
